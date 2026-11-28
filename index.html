@@ -264,9 +264,8 @@ section[id]{scroll-margin-top:88px}
   display:grid;grid-template-columns:172px 1fr;gap:clamp(16px,3vw,40px);
   padding:26px 0;border-bottom:1px solid #DCD7C9;align-items:start;
 }
-.cgroup-head{display:flex;align-items:baseline;gap:9px;padding-top:4px}
+.cgroup-head{display:flex;align-items:baseline;padding-top:4px}
 .cgroup-head h3{font-size:.98rem;font-weight:700;letter-spacing:-.025em;color:var(--ink);line-height:1.45}
-.cgroup-head .count{font-size:.72rem;font-weight:700;letter-spacing:.06em;color:var(--purple);opacity:.75}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips li{
   padding:6px 13px;border:1px solid #E1DCCC;border-radius:999px;
@@ -301,16 +300,23 @@ section[id]{scroll-margin-top:88px}
    [섹션 7] 저서 및 채널
    ============================================================ */
 .shelf{background:var(--bg-tint);padding:clamp(62px,7vw,96px) 0}
-.shelf-grid{display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(28px,4vw,58px);margin-top:clamp(30px,3.6vw,42px)}
-.book{display:grid;grid-template-columns:42px 1fr;gap:14px;padding:22px 0;border-top:1px solid #DCD7C9}
+.shelf-grid{display:grid;grid-template-columns:1.12fr 1fr;align-items:stretch;gap:clamp(28px,4vw,58px);margin-top:clamp(30px,3.6vw,42px)}
+/* 저서 목록 — 오른쪽 블로그 카드와 같은 카드 틀·상하 패딩을 써서 상하 끝선을 정확히 맞춘다 */
+.books{
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:30px 28px;border:1px solid #DED8C8;border-radius:var(--radius);
+  background:linear-gradient(160deg,#F0EBDD 0%,#EAE5D6 100%);
+}
+.book{display:grid;grid-template-columns:42px 1fr;gap:14px;padding:15px 0;border-top:1px solid #DCD7C9}
 .book:first-child{border-top:0;padding-top:0}
+.book:last-child{padding-bottom:0}
 .book .idx{font-size:.73rem;font-weight:800;letter-spacing:.12em;color:#9C978A;padding-top:4px}
 .book-title{font-size:1rem;font-weight:700;line-height:1.6;letter-spacing:-.025em;color:var(--ink)}
 .book-meta{margin-top:4px;font-size:.82rem;color:#7A7A87}
 
 /* 블로그 카드 — 웜 아이보리 톤에 맞춘 부드러운 카드 */
 .channel{
-  display:flex;flex-direction:column;gap:12px;align-self:start;
+  display:flex;flex-direction:column;gap:18px;align-self:stretch;
   padding:30px 28px;border:1px solid #DED8C8;border-radius:var(--radius);
   background:linear-gradient(160deg,#F0EBDD 0%,#EAE5D6 100%);
 }
@@ -395,6 +401,7 @@ section[id]{scroll-margin-top:88px}
   .cards-3{grid-template-columns:1fr}
   .records-grid{grid-template-columns:1fr}
   .shelf-grid{grid-template-columns:1fr}
+  .channel{align-self:start}
   .contact-grid{grid-template-columns:1fr;gap:34px}
   .about-points{grid-template-columns:1fr;gap:22px}
   .process{grid-template-columns:repeat(2,1fr);gap:26px}
@@ -609,7 +616,7 @@ section[id]{scroll-margin-top:88px}
       <div class="client-groups">
 
         <div class="cgroup">
-          <div class="cgroup-head"><h3>공공·의회</h3><span class="count">17곳</span></div>
+          <div class="cgroup-head"><h3>공공기관·의회</h3></div>
           <ul class="chips">
             <li>행정안전부</li>
             <li>지방자치인재개발원</li>
@@ -632,7 +639,7 @@ section[id]{scroll-margin-top:88px}
         </div>
 
         <div class="cgroup">
-          <div class="cgroup-head"><h3>기업</h3><span class="count">8곳</span></div>
+          <div class="cgroup-head"><h3>기업·산업현장</h3></div>
           <ul class="chips">
             <li>현대자동차</li>
             <li>비츠로셀</li>
@@ -646,7 +653,7 @@ section[id]{scroll-margin-top:88px}
         </div>
 
         <div class="cgroup">
-          <div class="cgroup-head"><h3>대학·연구기관</h3><span class="count">13곳</span></div>
+          <div class="cgroup-head"><h3>대학·연구기관</h3></div>
           <ul class="chips">
             <li>KAIST</li>
             <li>국립부경대학교</li>
@@ -665,7 +672,7 @@ section[id]{scroll-margin-top:88px}
         </div>
 
         <div class="cgroup">
-          <div class="cgroup-head"><h3>지역·평생교육</h3><span class="count">5곳</span></div>
+          <div class="cgroup-head"><h3>지역·평생교육</h3></div>
           <ul class="chips">
             <li>대한산업안전협회</li>
             <li>금정구평생학습관</li>
@@ -740,7 +747,7 @@ section[id]{scroll-margin-top:88px}
 
       <div class="shelf-grid">
 
-        <div>
+        <div class="books">
           <div class="book">
             <span class="idx">01</span>
             <div>
