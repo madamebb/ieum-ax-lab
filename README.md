@@ -1,29 +1,50 @@
-# 이음 AX 연구소 홈페이지
+# 이음 AX 연구소 홈페이지 — 사용·배포 안내
 
-이 저장소는 **이음 AX 연구소**(강지수) 홈페이지입니다.
-
-- 운영 주소: <https://ieum-ax-lab.vercel.app>
-- Vercel 프로젝트: `ieum-ax-lab`
-
-## 파일
-
+## 파일 구성
 | 파일 | 설명 |
 |---|---|
-| `index.html` | 홈페이지 본체. 이 파일 하나로 완성되며 빌드 도구가 필요 없습니다. |
-
-## 고치는 법
-
-1. GitHub에서 `index.html`을 열고 연필(Edit) 버튼을 누릅니다.
-2. 고친 뒤 **Commit changes**를 누릅니다. (`main` 브랜치)
-3. Vercel이 커밋을 감지해 자동으로 다시 배포합니다(1~2분).
-4. <https://ieum-ax-lab.vercel.app> 을 새로고침해 확인합니다.
+| `index.html` | 홈페이지 본체. **이 파일 하나로 완성**되어 있고, 외부 빌드 도구가 필요 없습니다. |
+| `preview_desktop.png` | 데스크톱(1440×900) 첫 화면 |
+| `preview_desktop_full.png` | 데스크톱 전체 화면 캡처 |
+| `preview_records.png` | 강의 기록(#records) 섹션 확대 캡처 |
+| `preview_mobile.png` | 모바일(390×844) 첫 화면 |
+| `preview_mobile_full.png` | 모바일 전체 화면 캡처(점검용) |
 
 `index.html` 안에는 `<!-- [섹션 1] … -->` 형식의 주석으로 구역이 표시되어 있습니다.
+프로필 사진과 카카오톡 QR은 base64로 파일 안에 들어 있어, 이미지 파일을 따로 올리지 않아도 됩니다.
 
-## 자주 고치는 곳
+---
 
-- **문의 전화·이메일**: `[섹션 8] 문의`의 화면 글자와 `href="tel:…"`, `href="mailto:…"` 두 곳
-- **히어로 문구**: `[섹션 2]`의 `<h1>`과 `.hero-sub`
-- **주요 출강 기관**: `[섹션 5]`의 `<div class="client">기관명</div>` 한 줄 단위
-- **강의 기록 추가**: `[섹션 6]`의 `<article class="record"> … </article>` 한 덩어리를 복사해 내용만 교체
-- **색**: `<style>` 맨 위 `:root`의 `--navy`, `--accent`, `--wash` 값
+## 1. Vercel에 올리기 (가장 쉬운 방법 — Git 없이)
+1. <https://vercel.com/drop> 에 접속해 로그인합니다.
+2. `이음AX-홈페이지_배포용.zip`(index.html만 들어 있음) 또는 이 폴더를 페이지에 끌어다 놓습니다.
+3. 팀을 고르고 프로젝트 이름(예: `ieum-ax`)을 입력한 뒤 **Deploy**를 누릅니다.
+4. `https://프로젝트이름.vercel.app` 주소가 생깁니다.
+   - 같은 프로젝트에 폴더를 다시 끌어다 놓으면 새 버전으로 갱신됩니다.
+   - 로그인 없이도 임시 배포가 되지만, 계정으로 들어가 배포하면 계속 유지됩니다(Claim).
+
+> 참고: Vercel Drop은 파일·폴더·zip을 끌어다 놓는 방식으로, Git이나 CLI 없이 정적 사이트를 배포합니다 (Vercel 문서 <https://vercel.com/docs/drop>).
+
+---
+
+## 2. 강의 기록 추가하기
+1. `index.html`에서 `[섹션 6] 강의 기록` 주석을 찾습니다.
+2. `<article class="record"> … </article>` 한 덩어리를 통째로 복사합니다.
+3. 네 부분만 바꾸면 됩니다.
+   - `<p class="record-tag">` → 분류 (예: 공공 · 지자체)
+   - `<h3>` → 과정 제목
+   - `<p>` → 어떤 과정이었는지 1~2문장
+   - `<p class="org">` → 기관 · 지역
+4. 저장한 뒤 다시 배포(드롭)하면 반영됩니다.
+
+## 3. 문구·연락처 바꾸기
+- **전화·이메일**: `[섹션 8] 문의`에서 화면에 보이는 글자와 `href="tel:…"`, `href="mailto:…"` 두 곳을 함께 수정하세요.
+- **히어로 카피**: `[섹션 2]`의 `<h1>`과 `.hero-sub`. 프로필 카드(사진·약력)도 같은 구역의 `<aside class="pcard">` 안에 있습니다.
+- **주요 출강 기관**: `[섹션 5]`의 카테고리별 `<li>기관명</li>` 한 줄 단위. 카테고리를 늘리려면 `<div class="cgroup">` 한 덩어리를 복사하세요.
+- **색**: `<style>` 맨 위 `:root`의 `--bg`(웜 아이보리 바탕), `--bg-tint`(섹션 틴트), `--navy`(딥 네이비), `--purple`(포인트 퍼플) 값만 바꾸면 전체에 반영됩니다.
+- **버튼**: `.btn-primary`(딥 네이비 채움), `.btn-solid`(딥 퍼플 채움 — 강의 기록 `과정 문의하기`), `.btn-ghost`(흰 바탕 + 딥 네이비 테두리 — 히어로 `강의 기록 보기`).
+
+## 4. 참고
+- 폰트는 Pretendard(jsDelivr CDN)와 Noto Sans KR(Google Fonts)을 불러옵니다. 네트워크가 없으면 시스템 고딕으로 표시됩니다.
+- `<head>`에 설명(description)·OG 태그·JSON-LD 구조화 정보가 들어 있어, 검색 결과에 기관명과 연락처가 전달됩니다.
+- 링크: 전화 `tel:010-9792-0122`, 이메일 `mailto:a97920122@gmail.com`, 블로그 `https://blog.naver.com/madame_bb`.
