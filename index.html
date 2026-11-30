@@ -381,12 +381,14 @@ section[id]{scroll-margin-top:88px}
 }
 .book{
   display:flex;align-items:flex-start;gap:16px;
-  padding:28px 30px;border:1px solid #DED8C8;border-radius:var(--radius);
+  padding:30px 32px;border:1px solid #DED8C8;border-radius:var(--radius);
   background:linear-gradient(160deg,#F0EBDD 0%,#EAE5D6 100%);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
 }
-.book .idx{font-size:.73rem;font-weight:800;letter-spacing:.12em;color:#9C978A;padding-top:4px}
-.book-title{font-size:1.02rem;font-weight:700;line-height:1.6;letter-spacing:-.025em;color:var(--ink)}
-.book-meta{margin-top:5px;font-size:.84rem;color:#7A7A87}
+.book:hover{transform:translateY(-3px);border-color:#D3CCF0;box-shadow:0 22px 44px -32px rgba(22,21,56,.45)}
+.book .idx{font-size:.73rem;font-weight:800;letter-spacing:.12em;color:#9C978A;padding-top:5px}
+.book-title{font-size:1.06rem;font-weight:700;line-height:1.55;letter-spacing:-.025em;color:var(--ink)}
+.book-meta{margin-top:6px;font-size:.85rem;color:#7A7A87}
 
 /* ============================================================
    [섹션 8] 문의 (#contact) — 딥 네이비 패널
