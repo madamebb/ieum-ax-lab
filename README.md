@@ -4,6 +4,7 @@
 | 파일 | 설명 |
 |---|---|
 | `index.html` | 홈페이지 본체. **이 파일 하나로 완성**되어 있고, 외부 빌드 도구가 필요 없습니다. |
+| `assets/clients-row1.webp` `assets/clients-row2.webp` | 출강처 로고 마키 띠 이미지(투명 배경, 높이 68px, 윗줄 1~6번째 줄·아랫줄 7~12번째 줄). |
 | `preview_desktop.png` | 데스크톱(1440×900) 첫 화면 |
 | `preview_desktop_full.png` | 데스크톱 전체 화면 캡처 |
 | `preview_records.png` | 강의 기록(#records) 섹션 확대 캡처 |
@@ -41,7 +42,7 @@
 - **전화·이메일**: `[섹션 8] 문의`에서 화면에 보이는 글자와 `href="tel:…"`, `href="mailto:…"` 두 곳을 함께 수정하세요.
 - **히어로 카피**: `[섹션 2]`의 `<h1>`과 `.hero-sub`. 프로필 카드(사진·약력)도 같은 구역의 `<aside class="pcard">` 안에 있습니다.
 - **주요 출강 기관**: `[섹션 5]`의 카테고리별 `<li>기관명</li>` 한 줄 단위. 카테고리를 늘리려면 `<div class="cgroup">` 한 덩어리를 복사하세요.
-- **출강처 마키 띠**: `[섹션 2-1]`의 `<ul class="marquee-set">` 두 개(화면용·반복용)를 **똑같이** 고쳐야 끊김 없이 이어집니다. 이동 속도는 `.marquee-track`의 `animation: marquee 58s`(초)로 조절합니다.
+- **출강처 마키 띠**: `[섹션 2-1]`은 로고 이미지 두 장(`assets/clients-row1.webp` · `clients-row2.webp`)을 각각 두 번 이어 붙여 흐르게 합니다. 로고를 추가·교체하려면 원본 로고 시트를 같은 규칙(투명 배경, 로고 높이 약 50px, 로고 사이 간격 40px)으로 다시 만들어 두 파일을 바꿔 주세요. 이동 속도는 `.marquee-track`의 `animation: marquee 82s`(윗줄) / `92s`(아랫줄, 역방향)로 조절합니다.
 - **히어로 카카오톡 카드**: `[섹션 2]`의 `<aside class="hero-kakao">`. QR은 하단 문의 섹션과 같은 base64 이미지이고, `카카오톡 바로 열기` 링크는 `https://open.kakao.com/o/sO8291fg`입니다.
 - **소개 섹션 색**: `[섹션 3]`은 딥 네이비·퍼플 다크 밴드입니다. 배경은 `.about`의 `linear-gradient`, 글자색·카드색은 `.about …` 규칙에서 바꿉니다.
 - **색**: `<style>` 맨 위 `:root`의 `--bg`(웜 아이보리 바탕), `--bg-tint`(섹션 틴트), `--navy`(딥 네이비), `--purple`(포인트 퍼플) 값만 바꾸면 전체에 반영됩니다.
