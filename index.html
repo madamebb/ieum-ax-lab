@@ -495,10 +495,21 @@ section[id]{scroll-margin-top:88px}
   .marquee-row + .marquee-row{margin-top:8px}
   .marquee-set img{height:38px}
   .about-points li{padding:19px 18px 20px}
-  .kakao-top{flex-direction:column;align-items:flex-start;gap:16px}
-  .kakao-qr{width:104px;height:104px}
-  .kakao-btn{margin-top:20px}
+  /* 문의 카드 — QR은 왼쪽, 제목·노란 버튼은 QR 오른쪽에 나란히, 설명은 아래 한 줄기 */
+  .kakao-card{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;row-gap:0;align-items:start}
+  .kakao-top,.kakao-text{display:contents}
+  .kakao-qr{grid-column:1;grid-row:1 / span 2;align-self:center;width:104px;height:104px}
+  .kakao-title{grid-column:2;grid-row:1;align-self:end;font-size:.9rem}
+  .kakao-btn{grid-column:2;grid-row:2;margin-top:12px;justify-self:start;align-self:start;padding:11px 16px;font-size:.82rem}
+  .kakao-desc{grid-column:1 / -1;grid-row:3;margin-top:16px}
   .footer-inner{flex-direction:column;align-items:flex-start;gap:6px}
+}
+/* 아주 좁은 화면(≤359px) — 노란 버튼만 QR·제목 행 아래 전체 폭으로 내린다 */
+@media (max-width:359px){
+  .kakao-qr{width:88px;height:88px}
+  .kakao-title{font-size:.86rem}
+  .kakao-btn{grid-column:1 / -1;grid-row:3;justify-self:stretch;justify-content:center;margin-top:14px}
+  .kakao-desc{grid-row:4;margin-top:14px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
