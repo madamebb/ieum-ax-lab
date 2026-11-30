@@ -377,7 +377,17 @@ section[id]{scroll-margin-top:88px}
   padding:30px 28px;border:1px solid #DED8C8;border-radius:var(--radius);
   background:linear-gradient(160deg,#F0EBDD 0%,#EAE5D6 100%);
 }
-.channel-label{font-size:.71rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--purple)}
+/* 블로그 라벨 — 네이버 블로그 배지(초록 둥근 사각형 + 흰 N)를 제목 앞에 붙인다 */
+.channel .channel-label{
+  display:flex;align-items:center;gap:9px;
+  font-size:.71rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--purple);line-height:1;
+}
+.channel-badge{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;
+  width:22px;height:22px;border-radius:6px;background:#03C75A;
+  box-shadow:0 6px 14px -9px rgba(3,199,90,.95);
+}
+.channel-badge svg{width:12px;height:12px;display:block;fill:#fff}
 .channel p{font-size:.93rem;line-height:1.78;color:#454554}
 .channel a{
   display:inline-flex;align-items:center;gap:7px;margin-top:auto;padding-top:18px;
@@ -914,7 +924,12 @@ section[id]{scroll-margin-top:88px}
         </div>
 
         <div class="channel">
-          <p class="channel-label">Naver Blog</p>
+          <p class="channel-label">
+            <span class="channel-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><rect x="4.2" y="1.8" width="4.2" height="20.4"/><rect x="15.6" y="1.8" width="4.2" height="20.4"/><path d="M8.4 1.8h3.4L15.6 22.2h-3.4z"/></svg>
+            </span>
+            <span>Naver Blog</span>
+          </p>
           <p>AI 활용법과 강의 현장 이야기를 블로그에 기록하고 있습니다.</p>
           <a href="https://blog.naver.com/madame_bb" target="_blank" rel="noopener noreferrer">blog.naver.com/madame_bb <span aria-hidden="true">↗</span></a>
         </div>
