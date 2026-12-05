@@ -166,10 +166,16 @@ section[id]{scroll-margin-top:88px}
   padding:6px 13px;border:1px solid #E3DED1;border-radius:999px;background:rgba(255,255,255,.6);
   font-size:.83rem;font-weight:600;color:#3F3E58;letter-spacing:-.01em;white-space:nowrap;
 }
-/* 히어로 버튼 — 위 문단·태그 칩과 같은 폭(640px)에서 2열 균등 분할.
-   '강의 기록 보기'의 오른쪽 끝선이 위 마지막 칩의 오른쪽 끝선과 수직으로 맞는다. */
-.hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:34px;width:100%;max-width:min(100%,640px)}
-.hero-actions .btn{width:100%;white-space:nowrap}
+/* 히어로 CTA — 단일 대형 버튼이 위 해시태그 줄·아래 카드 2장과 같은 640px 폭을 꽉 채운다.
+   오른쪽 끝선이 #AI리터러시 칩, NAVER BLOG 카드 끝선과 수직으로 일치한다. */
+.hero-actions{display:block;margin-top:34px;width:100%;max-width:min(100%,640px)}
+.hero-actions .btn{
+  width:100%;justify-content:center;white-space:nowrap;
+  padding:18px 28px;border-radius:14px;gap:12px;
+  font-size:clamp(1.25rem,2.2vw,1.55rem);font-weight:800;letter-spacing:-.03em;
+  box-shadow:0 18px 34px -22px rgba(22,21,56,.75);
+}
+.hero-actions .btn .arrow{font-size:1em;line-height:1;flex:none}
 /* 칩 줄의 마지막 칩(#AI리터러시)을 오른쪽 끝선까지 붙여 버튼 끝선과 맞춘다.
    칩이 두 줄로 접히는 좁은 화면에서는 줄마다 벌어지므로 넓은 화면에서만 적용한다. */
 @media (min-width:621px){
@@ -660,8 +666,11 @@ section[id]{scroll-margin-top:88px}
   .header-cta{padding:9px 14px;font-size:.81rem}
   .hero{padding-top:44px}
   .hero h1{font-size:clamp(2.15rem,9vw,2.7rem)}
-  .hero-actions{gap:10px}
-  .hero-actions .btn{padding:13px 12px;font-size:.9rem}
+  .hero-actions{margin-top:30px}
+  .hero-actions .btn{
+    padding:16px 18px;border-radius:13px;gap:10px;
+    font-size:clamp(1.28rem,5.6vw,1.5rem);
+  }
   .pcard{max-width:none;border-radius:18px}
   .pcard-body{padding:20px 20px 22px}
   .client-groups .cgroup{grid-template-columns:1fr;gap:14px;padding:22px 0}
@@ -790,7 +799,6 @@ section[id]{scroll-margin-top:88px}
 
           <div class="hero-actions">
             <a class="btn btn-primary" id="heroRequestModal" href="#contact" aria-haspopup="dialog">강의·컨설팅 문의 <span class="arrow" aria-hidden="true">→</span></a>
-            <a class="btn btn-ghost" href="#records">강의 기록 보기</a>
           </div>
 
           <!-- 카카오톡 QR 카드 + 네이버 블로그 카드 — 데스크톱은 좌우, 모바일은 세로로 쌓인다 -->
