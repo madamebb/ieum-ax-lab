@@ -164,7 +164,7 @@ section[id]{scroll-margin-top:88px}
 .hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;max-width:min(100%,640px)}
 .tag{
   padding:6px 13px;border:1px solid #E3DED1;border-radius:999px;background:rgba(255,255,255,.6);
-  font-size:.83rem;font-weight:600;color:#3F3E58;letter-spacing:-.01em;
+  font-size:.83rem;font-weight:600;color:#3F3E58;letter-spacing:-.01em;white-space:nowrap;
 }
 /* 히어로 버튼 — 위 문단·태그 칩과 같은 폭(640px)에서 2열 균등 분할.
    '강의 기록 보기'의 오른쪽 끝선이 위 마지막 칩의 오른쪽 끝선과 수직으로 맞는다. */
@@ -173,22 +173,22 @@ section[id]{scroll-margin-top:88px}
 /* 칩 줄의 마지막 칩(#AI리터러시)을 오른쪽 끝선까지 붙여 버튼 끝선과 맞춘다.
    칩이 두 줄로 접히는 좁은 화면에서는 줄마다 벌어지므로 넓은 화면에서만 적용한다. */
 @media (min-width:621px){
-  .hero-tags{justify-content:space-between}
-}
-/* 6개 칩이 한 줄에 들어가지 않는 좁은 폭 — 칩을 조금 줄여 한 줄을 유지하고 끝선을 맞춘다.
-   (560~620px: 히어로 한 칼럼에 폭이 모자라 5+1로 어색하게 접히는 구간 /
-    621~700px: 한 칼럼 / 1041~1138px: 프로필 카드와 2칼럼이라 왼쪽이 좁아지는 구간) */
-@media (min-width:560px) and (max-width:620px){
-  .hero-tags{justify-content:space-between;gap:4px}
-  .tag{font-size:.74rem;padding:4px 8px}
-}
-@media (min-width:621px) and (max-width:700px){
-  .hero-tags{gap:6px}
+  /* 1140~1366px 노트북(웹폰트가 안 떠 윈도우 기본 글꼴로 그려지는 경우 포함)에서도
+     6개 칩이 절대 두 줄로 접히지 않도록 칩 좌우 여백·글자를 조금 줄인다.
+     칩 6개 폭 합 ≈ 525px(글꼴이 넓은 환경 540px 이하) — 580/640px 칼럼에서 여유 40px 이상. */
+  .hero-tags{justify-content:space-between;gap:6px}
   .tag{font-size:.78rem;padding:5px 9px}
 }
+/* 6개 칩이 한 줄에 들어가지 않는 좁은 폭 — 칩을 한 번 더 조여 한 줄을 유지하고 끝선을 맞춘다.
+   (560~620px: 히어로 한 칼럼에 폭이 모자라 5+1로 어색하게 접히는 구간 /
+    1041~1138px: 프로필 카드와 2칼럼이라 왼쪽이 좁아지는 구간) */
+@media (min-width:560px) and (max-width:620px){
+  .hero-tags{justify-content:space-between;gap:3px}
+  .tag{font-size:.72rem;padding:4px 7px}
+}
 @media (min-width:1041px) and (max-width:1138px){
-  .hero-tags{gap:5px}
-  .tag{font-size:.75rem;padding:4px 8px}
+  .hero-tags{gap:4px}
+  .tag{font-size:.73rem;padding:4px 7px}
 }
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
