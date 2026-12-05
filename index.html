@@ -404,18 +404,38 @@ section[id]{scroll-margin-top:88px}
 .contact-left{display:flex;flex-direction:column}
 .contact .eyebrow{color:#B4AEEF}
 .contact .eyebrow::before{background:#B4AEEF}
-.contact h2{font-size:clamp(1.62rem,3.1vw,2.24rem);line-height:1.38;letter-spacing:-.034em;font-weight:800;color:#fff}
-.contact-copy{margin-top:16px;font-size:.95rem;line-height:1.85;color:#B7B6CC;max-width:420px}
-.contact-list{display:grid;gap:0;margin-top:clamp(26px,3vw,34px)}
-.contact-item{padding:18px 0;border-top:1px solid rgba(255,255,255,.14)}
-.contact-item:first-child{padding-top:0;border-top:0}
-.contact-label{font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#9B99B8}
-.contact-value{
-  display:inline-block;margin-top:8px;
-  font-size:clamp(1.2rem,2.3vw,1.5rem);font-weight:700;letter-spacing:-.025em;color:#fff;
-  text-decoration:none;padding-bottom:2px;transition:color .2s ease;
+.contact-copy{margin-top:16px;font-size:.95rem;line-height:1.85;color:#B7B6CC;max-width:440px}
+/* 메인 CTA — 제목 자리에 놓인 큰 클릭 박스(달력 모달 열기) */
+.contact-cta-wrap{display:block}
+.contact-cta{
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
+  width:100%;max-width:520px;padding:clamp(19px,2.4vw,26px) clamp(18px,2.6vw,30px);
+  border:1px solid rgba(255,255,255,.26);border-radius:18px;
+  background:var(--purple);color:#fff;cursor:pointer;text-align:center;
+  font-family:inherit;font-size:clamp(1.3rem,2.4vw,1.86rem);line-height:1.32;
+  letter-spacing:-.032em;font-weight:800;
+  box-shadow:0 26px 48px -28px rgba(5,4,28,.95),inset 0 1px 0 rgba(255,255,255,.16);
+  transition:background .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease;
 }
-.contact-value:hover{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px;color:#CFC9FF}
+.contact-cta:hover{background:#372CA0;border-color:rgba(255,255,255,.42);transform:translateY(-2px);box-shadow:0 32px 56px -28px rgba(5,4,28,1),inset 0 1px 0 rgba(255,255,255,.22)}
+.contact-cta:active{transform:translateY(0)}
+.contact-cta:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.contact-cta-label{word-break:keep-all}
+.contact-cta-tail{white-space:nowrap}
+.contact-cta .arrow{display:inline-block;transition:transform .18s ease}
+.contact-cta:hover .arrow{transform:translateX(4px)}
+.contact-actions-note{margin-top:11px;font-size:.84rem;line-height:1.6;color:#9E9CB8;letter-spacing:-.005em}
+.contact-info{
+  display:flex;flex-wrap:wrap;gap:8px 34px;margin-top:clamp(22px,2.6vw,30px);
+  padding-top:20px;border-top:1px solid rgba(255,255,255,.14);
+}
+.contact-info-item{display:flex;align-items:baseline;gap:9px;min-width:0}
+.contact-info-label{font-size:.65rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8E8CA9}
+.contact-info-value{
+  font-size:.92rem;font-weight:600;letter-spacing:-.005em;color:#E7E7F2;
+  text-decoration:none;word-break:break-all;transition:color .18s ease;
+}
+.contact-info-value:hover{color:#fff;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 
 .contact-right{display:flex;flex-direction:column}
 .kakao-card{
@@ -447,6 +467,143 @@ section[id]{scroll-margin-top:88px}
 .footer-inner .name{color:#C2C0D6;font-weight:600}
 .footer-inner a{color:#C2C0D6;text-decoration:none}
 .footer-inner a:hover{color:#fff}
+
+/* ============================================================
+   [섹션 8-2] 강의 의뢰 모달 — 1단계 날짜 선택 · 2단계 입력 · 3단계 완료
+   ============================================================ */
+.req-modal{
+  position:fixed;inset:0;z-index:200;display:none;
+  overflow-y:auto;-webkit-overflow-scrolling:touch;padding:28px 20px;
+}
+.req-modal.is-open{display:flex;align-items:flex-start;justify-content:center}
+.req-overlay{
+  position:fixed;inset:0;background:rgba(16,15,43,.6);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+}
+.req-dialog{
+  position:relative;z-index:1;width:min(560px,100%);margin:auto;
+  background:var(--card);color:var(--body);
+  border:1px solid var(--line);border-radius:20px;overflow:hidden;
+  box-shadow:0 44px 90px -42px rgba(16,15,43,.8);
+  animation:reqPop .2s ease both;
+}
+@keyframes reqPop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.req-close{
+  position:absolute;top:14px;right:14px;z-index:3;
+  width:38px;height:38px;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--line);border-radius:50%;background:#fff;color:#5A5A6B;
+  font-family:inherit;font-size:1.3rem;line-height:1;cursor:pointer;
+  transition:background .16s ease,color .16s ease,border-color .16s ease;
+}
+.req-close:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+.req-body{
+  padding:32px 30px 34px;
+  max-height:calc(100vh - 56px);max-height:calc(100dvh - 56px);overflow-y:auto;
+}
+.req-eyebrow{display:flex;align-items:center;gap:8px;font-size:.7rem;font-weight:800;letter-spacing:.14em;color:var(--purple)}
+.req-title{margin-top:10px;font-size:1.3rem;line-height:1.42;letter-spacing:-.03em;font-weight:800;color:var(--ink)}
+.req-sub{margin-top:9px;font-size:.9rem;line-height:1.7;color:#6B6C7C}
+.req-title--center,.req-sub--center{text-align:center}
+
+/* 날짜 달력 */
+.req-cal{margin-top:22px;padding:16px 14px 14px;border:1px solid var(--line);border-radius:14px;background:#FBFAF6}
+.req-cal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 2px 10px}
+.req-cal-label{font-size:.98rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.req-cal-nav{
+  width:34px;height:34px;flex:none;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--navy);
+  font-family:inherit;font-size:1.2rem;line-height:1;cursor:pointer;
+  transition:background .16s ease,border-color .16s ease,color .16s ease;
+}
+.req-cal-nav:hover:not(:disabled){background:var(--navy);border-color:var(--navy);color:#fff}
+.req-cal-nav:disabled{opacity:.32;cursor:default}
+.req-cal-week,.req-cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.req-cal-week span{text-align:center;font-size:.7rem;font-weight:700;letter-spacing:.04em;color:#9A99A6;padding-bottom:5px}
+.req-cal-week span:first-child{color:#C0575B}
+.req-day{
+  display:flex;align-items:center;justify-content:center;height:46px;padding:0;
+  border:1px solid transparent;border-radius:9px;background:transparent;
+  font-family:inherit;font-size:.9rem;font-weight:600;letter-spacing:-.01em;color:#2F3040;
+  cursor:pointer;transition:background .14s ease,color .14s ease,border-color .14s ease;
+}
+.req-day:hover:not(:disabled){background:#fff;border-color:#C9C2F0;color:var(--purple)}
+.req-day.is-empty{visibility:hidden;border:0}
+.req-day.is-sun{color:#C0575B}
+.req-day.is-sat{color:#3E62B8}
+.req-day.is-today{border-color:#D3CCF0;color:var(--purple);font-weight:800}
+.req-day:disabled{color:#C6C4CD;cursor:default}
+.req-cal-hint{margin-top:10px;font-size:.75rem;line-height:1.5;color:#9A99A6;text-align:center}
+.req-cal-foot{display:flex;justify-content:center;margin-top:16px}
+.req-linkbtn{
+  border:0;background:none;padding:4px 2px;font-family:inherit;
+  font-size:.85rem;font-weight:600;color:var(--purple);
+  text-decoration:underline;text-underline-offset:4px;cursor:pointer;
+}
+.req-linkbtn:hover{color:#2F2792}
+
+/* 2단계 — 선택 날짜 · 입력 칸 */
+.req-chosen{
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:20px;padding:14px 16px;
+  border:1px solid #D3CCF0;border-radius:12px;background:#F4F2FC;
+}
+.req-chosen-label{font-size:.72rem;font-weight:700;letter-spacing:.06em;color:#6E68A8}
+.req-chosen strong{font-size:.98rem;font-weight:800;letter-spacing:-.02em;color:var(--navy)}
+.req-chosen .req-linkbtn{margin-left:auto;font-size:.79rem}
+.req-form{display:grid;gap:17px;margin-top:22px}
+.req-field{display:grid;gap:7px;min-width:0}
+.req-label{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:.86rem;font-weight:700;letter-spacing:-.012em;color:var(--ink)}
+.req-req{font-size:.63rem;font-weight:700;letter-spacing:.05em;color:var(--purple);background:#EDEAFB;border-radius:5px;padding:2px 6px}
+.req-opt{font-size:.63rem;font-weight:600;letter-spacing:.03em;color:#8B8A97;background:#F1EFE8;border-radius:5px;padding:2px 6px}
+.req-input,.req-textarea{
+  width:100%;padding:12px 14px;border:1px solid #DCD7C9;border-radius:10px;background:#fff;
+  font-family:inherit;font-size:.94rem;line-height:1.5;color:var(--ink);
+  transition:border-color .16s ease,box-shadow .16s ease;
+}
+.req-input::placeholder,.req-textarea::placeholder{color:#AAA8B1}
+.req-input:focus,.req-textarea:focus{outline:none;border-color:var(--purple);box-shadow:0 0 0 3px rgba(67,56,178,.13)}
+.req-input.is-invalid,.req-textarea.is-invalid{border-color:#D07A75;box-shadow:0 0 0 3px rgba(179,38,30,.08)}
+.req-textarea{min-height:86px;resize:vertical}
+.req-chips{display:flex;flex-wrap:wrap;gap:7px}
+.req-chip{
+  padding:7px 13px;border:1px solid #DCD7C9;border-radius:999px;background:#fff;
+  font-family:inherit;font-size:.82rem;font-weight:600;letter-spacing:-.01em;color:#3E3F4E;
+  cursor:pointer;transition:background .16s ease,border-color .16s ease,color .16s ease;
+}
+.req-chip:hover{border-color:#C9C2F0;color:var(--purple)}
+.req-chip.is-active{background:var(--navy);border-color:var(--navy);color:#fff}
+.req-error{display:none;font-size:.77rem;font-weight:600;line-height:1.5;color:#B3261E}
+.req-error.is-on{display:block}
+.req-send-error{margin-top:4px;padding:12px 14px;border:1px solid #E8C4C1;border-radius:10px;background:#FCF3F2;font-size:.83rem;line-height:1.65;color:#8E2F29}
+.req-send-error p{margin:0 0 8px}
+.req-send-error a{font-weight:700;color:#8E2F29;text-decoration:underline;text-underline-offset:3px}
+.req-actions{display:flex;flex-direction:column;gap:11px;margin-top:4px}
+.req-submit{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:15px 22px;
+  border:1px solid var(--purple);border-radius:11px;background:var(--purple);color:#fff;
+  font-family:inherit;font-size:.98rem;font-weight:700;letter-spacing:-.015em;cursor:pointer;
+  box-shadow:0 18px 34px -24px rgba(67,56,178,.95);
+  transition:background .18s ease,border-color .18s ease;
+}
+.req-submit:hover{background:#2F2792;border-color:#2F2792}
+.req-submit:disabled{opacity:.62;cursor:default}
+.req-submit--ghost{background:#fff;border-color:var(--navy);color:var(--navy);box-shadow:none}
+.req-submit--ghost:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+.req-note{font-size:.76rem;line-height:1.6;color:#8B8A97;text-align:center}
+
+/* 3단계 — 완료 */
+.req-done-mark{
+  width:58px;height:58px;margin:6px auto 16px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:#EDEAFB;color:var(--purple);
+}
+.req-summary{margin:22px 0 0;border-top:1px solid var(--line-soft)}
+.req-summary li{display:flex;justify-content:space-between;gap:16px;padding:11px 2px;border-bottom:1px solid var(--line-soft);font-size:.87rem}
+.req-summary span{flex:none;color:#85848F}
+.req-summary strong{font-weight:700;color:var(--ink);text-align:right;word-break:break-all}
+.req-step--done .req-actions{margin-top:24px}
+.req-done-mail{margin-top:15px;font-size:.78rem;color:#8B8A97;text-align:center}
+.req-done-mail a{color:var(--purple);text-decoration:none}
+.req-done-mail a:hover{text-decoration:underline;text-underline-offset:3px}
 
 /* ============================================================
    반응형
@@ -517,6 +674,34 @@ section[id]{scroll-margin-top:88px}
   .marquee{overflow-x:auto}
   .marquee-track{animation:none}
   .marquee-set[aria-hidden="true"]{display:none}
+}
+/* 강의 의뢰 CTA · 모달 — 좁은 화면 */
+@media (max-width:620px){
+  .contact-cta{padding:18px 16px;font-size:1.3rem;border-radius:15px}
+  .contact-info{gap:8px 20px}
+  .contact-info-item{flex-direction:column;align-items:flex-start;gap:2px}
+  .req-modal{padding:16px 12px}
+  .req-body{padding:26px 18px 28px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px)}
+  .req-title{font-size:1.18rem}
+  .req-cal{padding:14px 10px 12px}
+  .req-day{height:40px;font-size:.87rem}
+  .req-chosen .req-linkbtn{margin-left:0}
+  .req-chips{gap:6px}
+}
+@media (max-width:360px){
+  .contact-cta{padding:16px 13px;font-size:1.18rem}
+  .req-modal{padding:10px 8px}
+  .req-body{padding:22px 14px 24px;max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px)}
+  .req-eyebrow{font-size:.66rem}
+  .req-title{font-size:1.12rem}
+  .req-sub{font-size:.86rem}
+  .req-cal{padding:12px 8px 10px}
+  .req-cal-week,.req-cal-grid{gap:2px}
+  .req-day{height:34px;font-size:.82rem;border-radius:7px}
+  .req-cal-nav{width:30px;height:30px}
+  .req-chip{font-size:.78rem;padding:6px 10px}
+  .req-input,.req-textarea{font-size:.9rem;padding:11px 12px}
+  .req-chosen{padding:12px 13px}
 }
 </style>
 </head>
@@ -954,17 +1139,22 @@ section[id]{scroll-margin-top:88px}
 
         <div class="contact-left">
           <p class="eyebrow">Contact</p>
-          <h2 id="contact-title">강의·컨설팅 문의</h2>
+          <h2 class="contact-cta-wrap" id="contact-title">
+            <button type="button" class="contact-cta" id="openRequestModal">
+              <span class="contact-cta-label">강의·컨설팅 문의 <span class="contact-cta-tail">남기기 <span class="arrow" aria-hidden="true">→</span></span></span>
+            </button>
+          </h2>
           <p class="contact-copy">기관·일정·대상과 목적을 알려 주시면, 그에 맞는 과정과 진행 방식을 제안드립니다. 전화·이메일·카카오톡 어느 쪽으로도 연락 가능합니다.</p>
+          <p class="contact-actions-note">달력에서 희망 날짜를 고르고, 꼭 필요한 몇 가지만 적으시면 접수됩니다.</p>
 
-          <div class="contact-list">
-            <div class="contact-item">
-              <p class="contact-label">Phone</p>
-              <a class="contact-value" href="tel:010-9792-0122">010-9792-0122</a>
+          <div class="contact-info">
+            <div class="contact-info-item">
+              <span class="contact-info-label">Email</span>
+              <a class="contact-info-value" href="mailto:a97920122@gmail.com">a97920122@gmail.com</a>
             </div>
-            <div class="contact-item">
-              <p class="contact-label">Email</p>
-              <a class="contact-value" href="mailto:a97920122@gmail.com">a97920122@gmail.com</a>
+            <div class="contact-info-item">
+              <span class="contact-info-label">Phone</span>
+              <a class="contact-info-value" href="tel:010-9792-0122">010-9792-0122</a>
             </div>
           </div>
         </div>
@@ -999,6 +1189,129 @@ section[id]{scroll-margin-top:88px}
   </div>
 </footer>
 
+<!-- ============================================================
+     [섹션 8-2] 강의 의뢰 모달 — 1단계 달력 · 2단계 입력 · 3단계 완료
+     Apps Script 배포 후 아래 스크립트의 APPS_SCRIPT_URL 을 교체합니다.
+     ============================================================ -->
+<div class="req-modal" id="requestModal" aria-hidden="true">
+  <div class="req-overlay" data-req-close></div>
+
+  <div class="req-dialog" role="dialog" aria-modal="true" aria-label="강의·컨설팅 문의 남기기">
+    <button type="button" class="req-close" aria-label="닫기" data-req-close>&times;</button>
+
+    <div class="req-body">
+
+      <!-- 1단계 — 희망 날짜 선택 -->
+      <section class="req-step" id="reqStep1" aria-labelledby="reqStep1Title">
+        <p class="req-eyebrow">1단계 · 날짜 선택</p>
+        <h3 class="req-title" id="reqStep1Title">희망하시는 날짜를 골라 주세요</h3>
+        <p class="req-sub">날짜를 누르면 의뢰 내용을 적는 화면으로 넘어갑니다. 일정이 아직 정해지지 않았다면 아래 '날짜 미정(협의)'로 넘어가셔도 됩니다.</p>
+
+        <div class="req-cal">
+          <div class="req-cal-head">
+            <button type="button" class="req-cal-nav" id="reqPrev" aria-label="이전 달">&#8249;</button>
+            <p class="req-cal-label" id="reqCalLabel" aria-live="polite">2026년 12월</p>
+            <button type="button" class="req-cal-nav" id="reqNext" aria-label="다음 달">&#8250;</button>
+          </div>
+          <div class="req-cal-week" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+          <div class="req-cal-grid" id="reqCalGrid"></div>
+          <p class="req-cal-hint">지난 날짜는 선택할 수 없습니다.</p>
+        </div>
+
+        <div class="req-cal-foot">
+          <button type="button" class="req-linkbtn" id="reqSkipDate">날짜 미정(협의)로 보내기 →</button>
+        </div>
+      </section>
+
+      <!-- 2단계 — 의뢰 내용 입력 -->
+      <section class="req-step" id="reqStep2" hidden aria-labelledby="reqStep2Title">
+        <p class="req-eyebrow">2단계 · 의뢰 내용</p>
+        <h3 class="req-title" id="reqStep2Title">의뢰 내용을 적어 주세요</h3>
+
+        <div class="req-chosen">
+          <span class="req-chosen-label">희망 날짜</span>
+          <strong id="reqChosenDate">-</strong>
+          <button type="button" class="req-linkbtn" id="reqBackToCal">날짜 다시 고르기</button>
+        </div>
+
+        <form class="req-form" id="reqForm" novalidate>
+          <div class="req-field">
+            <label class="req-label" for="reqTime">강의 시간 <span class="req-req">필수</span></label>
+            <input class="req-input" id="reqTime" name="time" type="text" autocomplete="off" placeholder="예: 14:00~16:00 (2시간)">
+            <p class="req-error" role="alert"></p>
+          </div>
+
+          <div class="req-field">
+            <label class="req-label" for="reqOrg">기관 / 기업명 <span class="req-req">필수</span></label>
+            <input class="req-input" id="reqOrg" name="org" type="text" autocomplete="organization" placeholder="예: ○○시청, ○○대학교, ○○주식회사">
+            <p class="req-error" role="alert"></p>
+          </div>
+
+          <div class="req-field">
+            <label class="req-label" for="reqTopic">강의 주제 <span class="req-req">필수</span></label>
+            <div class="req-chips" role="group" aria-label="강의 주제 빠른 선택">
+              <button type="button" class="req-chip" data-topic="AI 실무 교육" aria-pressed="false">AI 실무 교육</button>
+              <button type="button" class="req-chip" data-topic="바이브코딩·웹앱 제작" aria-pressed="false">바이브코딩·웹앱 제작</button>
+              <button type="button" class="req-chip" data-topic="업무 자동화·에이전트" aria-pressed="false">업무 자동화·에이전트</button>
+              <button type="button" class="req-chip" data-topic="AX 컨설팅" aria-pressed="false">AX 컨설팅</button>
+              <button type="button" class="req-chip" data-topic="기타" aria-pressed="false">기타</button>
+            </div>
+            <input class="req-input" id="reqTopic" name="topic" type="text" autocomplete="off" placeholder="주제를 고르시거나 직접 적어 주세요">
+            <p class="req-error" role="alert"></p>
+          </div>
+
+          <div class="req-field">
+            <label class="req-label" for="reqManager">담당자 성함 <span class="req-req">필수</span></label>
+            <input class="req-input" id="reqManager" name="manager" type="text" autocomplete="name" placeholder="예: 홍길동">
+            <p class="req-error" role="alert"></p>
+          </div>
+
+          <div class="req-field">
+            <label class="req-label" for="reqPhone">연락처 (전화번호) <span class="req-req">필수</span></label>
+            <input class="req-input" id="reqPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="예: 010-0000-0000">
+            <p class="req-error" role="alert"></p>
+          </div>
+
+          <div class="req-field">
+            <label class="req-label" for="reqEmail">이메일 <span class="req-req">필수</span></label>
+            <input class="req-input" id="reqEmail" name="email" type="email" autocomplete="email" placeholder="예: name@example.com">
+            <p class="req-error" role="alert"></p>
+          </div>
+
+          <div class="req-field">
+            <label class="req-label" for="reqNote">대상 인원 · 기타 요청사항 <span class="req-opt">선택</span></label>
+            <textarea class="req-textarea" id="reqNote" name="note" rows="3" placeholder="예: 30명 내부 직원, 노트북 지참, 실습 위주로 부탁드립니다"></textarea>
+          </div>
+
+          <div class="req-send-error" id="reqSendError" hidden></div>
+
+          <div class="req-actions">
+            <button type="submit" class="req-submit" id="reqSubmit">
+              <span class="req-submit-label">의뢰 보내기</span> <span aria-hidden="true">→</span>
+            </button>
+            <p class="req-note">보내 주시면 확인 후 담당자 이메일로 회신드립니다.</p>
+          </div>
+        </form>
+      </section>
+
+      <!-- 3단계 — 전송 완료 -->
+      <section class="req-step req-step--done" id="reqStep3" hidden aria-labelledby="reqStep3Title">
+        <div class="req-done-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5.2 5L20 6.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3 class="req-title req-title--center" id="reqStep3Title">의뢰가 전송되었습니다</h3>
+        <p class="req-sub req-sub--center">남겨 주신 내용으로 확인한 뒤, 적어 주신 이메일로 회신드리겠습니다. 급하신 문의는 카카오톡이나 전화로도 연락 주세요.</p>
+        <ul class="req-summary" id="reqSummary"></ul>
+        <div class="req-actions">
+          <button type="button" class="req-submit req-submit--ghost" data-req-close>닫기</button>
+        </div>
+        <p class="req-done-mail">문의 메일 <a href="mailto:a97920122@gmail.com">a97920122@gmail.com</a></p>
+      </section>
+
+    </div>
+  </div>
+</div>
+
 <!-- 검색엔진용 구조화 정보 (기관명·연락처가 바뀌면 함께 수정) -->
 <script type="application/ld+json">
 {
@@ -1012,6 +1325,370 @@ section[id]{scroll-margin-top:88px}
   "areaServed": "KR",
   "knowsAbout": ["AX 컨설팅", "AI 실무 교육", "업무 자동화", "바이브코딩", "AI 에이전트"]
 }
+</script>
+
+<!-- ============================================================
+     [섹션 8-2] 강의 의뢰 모달 동작 — 달력 렌더링 · 단계 전환 · 검증 · 전송
+     배포 후 APPS_SCRIPT_URL 값만 바꾸면 연결됩니다.
+     ============================================================ -->
+<script>
+(function () {
+  /* ▼ Apps Script 웹 앱 배포 후 나온 URL(…/exec)을 여기에 붙여넣으세요. */
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxDsiQILUESgsZlZbOe6e16tupoxfeiWPYTq4MeHUkpAOihW-vIHbXuJfhSuZ9lveGN/exec';
+
+  var CONTACT_EMAIL = 'a97920122@gmail.com';
+  var WEEK = ['일', '월', '화', '수', '목', '금', '토'];
+
+  var modal = document.getElementById('requestModal');
+  if (!modal) return;
+
+  var dialog = modal.querySelector('.req-dialog');
+  var step1 = document.getElementById('reqStep1');
+  var step2 = document.getElementById('reqStep2');
+  var step3 = document.getElementById('reqStep3');
+  var openBtn = document.getElementById('openRequestModal');
+  var closeBtns = modal.querySelectorAll('[data-req-close]');
+
+  var calGrid = document.getElementById('reqCalGrid');
+  var calLabel = document.getElementById('reqCalLabel');
+  var prevBtn = document.getElementById('reqPrev');
+  var nextBtn = document.getElementById('reqNext');
+  var chosenEl = document.getElementById('reqChosenDate');
+  var summaryEl = document.getElementById('reqSummary');
+
+  var form = document.getElementById('reqForm');
+  var topicInput = document.getElementById('reqTopic');
+  var chips = modal.querySelectorAll('.req-chip');
+  var submitBtn = document.getElementById('reqSubmit');
+  var sendError = document.getElementById('reqSendError');
+
+  var today = new Date();
+  today.setHours(0, 0, 0, 0);
+  var view = new Date(today.getFullYear(), today.getMonth(), 1);
+  var picked = '';          // 'YYYY-MM-DD' 또는 '' (날짜 미정)
+  var pickedLabel = '';     // '2026년 12월 18일 (금)' 또는 '날짜 미정 (협의)'
+  var lastFocus = null;
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function labelOf(d) { return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + WEEK[d.getDay()] + ')'; }
+
+  /* ---------- 달력 ---------- */
+  function renderCal() {
+    calLabel.textContent = view.getFullYear() + '년 ' + (view.getMonth() + 1) + '월';
+    prevBtn.disabled = (view.getFullYear() === today.getFullYear() && view.getMonth() === today.getMonth());
+
+    var y = view.getFullYear();
+    var m = view.getMonth();
+    var firstDow = new Date(y, m, 1).getDay();
+    var lastDate = new Date(y, m + 1, 0).getDate();
+
+    calGrid.innerHTML = '';
+
+    for (var i = 0; i < firstDow; i++) {
+      var blank = document.createElement('span');
+      blank.className = 'req-day is-empty';
+      blank.setAttribute('aria-hidden', 'true');
+      calGrid.appendChild(blank);
+    }
+
+    for (var d = 1; d <= lastDate; d++) {
+      (function (day) {
+        var dt = new Date(y, m, day);
+        var cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = 'req-day';
+        cell.textContent = String(day);
+        cell.setAttribute('aria-label', labelOf(dt) + ' 선택');
+        if (dt.getDay() === 0) cell.classList.add('is-sun');
+        if (dt.getDay() === 6) cell.classList.add('is-sat');
+        if (dt.getTime() === today.getTime()) cell.classList.add('is-today');
+        if (dt.getTime() < today.getTime()) {
+          cell.disabled = true;
+        } else {
+          cell.addEventListener('click', function () { pickDate(dt); });
+        }
+        calGrid.appendChild(cell);
+      })(d);
+    }
+  }
+
+  function pickDate(dt) {
+    picked = ymd(dt);
+    pickedLabel = labelOf(dt);
+    chosenEl.textContent = pickedLabel;
+    goStep(2);
+  }
+
+  /* ---------- 단계 전환 ---------- */
+  function goStep(n) {
+    step1.hidden = (n !== 1);
+    step2.hidden = (n !== 2);
+    step3.hidden = (n !== 3);
+    modal.scrollTop = 0;
+    if (dialog) dialog.scrollTop = 0;
+  }
+
+  function openModal() {
+    renderCal();
+    goStep(1);
+    sendError.hidden = true;
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    lastFocus = document.activeElement;
+    var c = modal.querySelector('.req-close');
+    if (c) window.setTimeout(function () { c.focus(); }, 60);
+  }
+
+  function closeModal() {
+    // 완료 화면에서 닫을 때는 입력값을 비워 다음 의뢰를 깨끗하게 받습니다.
+    if (!step3.hidden) {
+      form.reset();
+      syncChips();
+      picked = '';
+      pickedLabel = '';
+      chosenEl.textContent = '-';
+    }
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+  }
+
+  if (openBtn) openBtn.addEventListener('click', openModal);
+  Array.prototype.forEach.call(closeBtns, function (b) { b.addEventListener('click', closeModal); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!modal.classList.contains('is-open')) return;
+    if (e.key === 'Escape') { closeModal(); return; }
+    if (e.key === 'Tab') trapFocus(e);
+  });
+
+  function trapFocus(e) {
+    var nodes = dialog.querySelectorAll('button:not(:disabled), a[href], input:not(:disabled), textarea:not(:disabled)');
+    var list = [];
+    Array.prototype.forEach.call(nodes, function (el) {
+      if (el.offsetParent !== null) list.push(el);
+    });
+    if (!list.length) return;
+    var first = list[0];
+    var last = list[list.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+
+  /* ---------- 월 이동 ---------- */
+  prevBtn.addEventListener('click', function () {
+    if (prevBtn.disabled) return;
+    view = new Date(view.getFullYear(), view.getMonth() - 1, 1);
+    renderCal();
+  });
+  nextBtn.addEventListener('click', function () {
+    view = new Date(view.getFullYear(), view.getMonth() + 1, 1);
+    renderCal();
+  });
+
+  /* ---------- 날짜 미정 · 날짜 다시 고르기 ---------- */
+  document.getElementById('reqSkipDate').addEventListener('click', function () {
+    picked = '';
+    pickedLabel = '날짜 미정 (협의)';
+    chosenEl.textContent = pickedLabel;
+    goStep(2);
+  });
+  document.getElementById('reqBackToCal').addEventListener('click', function () {
+    renderCal();
+    goStep(1);
+  });
+
+  /* ---------- 주제 빠른 선택 ---------- */
+  function syncChips() {
+    var v = topicInput.value.trim();
+    Array.prototype.forEach.call(chips, function (c) {
+      var val = c.getAttribute('data-topic') || '';
+      var on = (val !== '기타' && val === v);
+      c.classList.toggle('is-active', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  Array.prototype.forEach.call(chips, function (c) {
+    c.addEventListener('click', function () {
+      var val = c.getAttribute('data-topic') || '';
+      if (val === '기타') {
+        topicInput.value = '';
+        topicInput.focus();
+      } else {
+        topicInput.value = val;
+      }
+      syncChips();
+      clearError(topicInput);
+    });
+  });
+  topicInput.addEventListener('input', syncChips);
+
+  /* 필수 항목을 다시 채우면 그 칸의 경고를 바로 지운다 */
+  ['reqTime', 'reqOrg', 'reqTopic', 'reqManager', 'reqPhone', 'reqEmail'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener('input', function () { clearError(el); });
+  });
+
+  /* ---------- 검증 ---------- */
+  var REQUIRED = [
+    { id: 'reqTime', msg: '강의 시간을 적어 주세요.' },
+    { id: 'reqOrg', msg: '기관 / 기업명을 적어 주세요.' },
+    { id: 'reqTopic', msg: '강의 주제를 고르거나 직접 적어 주세요.' },
+    { id: 'reqManager', msg: '담당자 성함을 적어 주세요.' },
+    { id: 'reqPhone', msg: '연락처를 적어 주세요.' },
+    { id: 'reqEmail', msg: '회신받을 이메일을 적어 주세요.' }
+  ];
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  function fieldOf(el) { return el.closest ? el.closest('.req-field') : null; }
+
+  function setError(el, msg) {
+    var box = fieldOf(el) ? fieldOf(el).querySelector('.req-error') : null;
+    if (box) { box.textContent = msg; box.classList.add('is-on'); }
+    el.classList.add('is-invalid');
+    el.setAttribute('aria-invalid', 'true');
+  }
+
+  function clearError(el) {
+    var box = fieldOf(el) ? fieldOf(el).querySelector('.req-error') : null;
+    if (box) { box.textContent = ''; box.classList.remove('is-on'); }
+    el.classList.remove('is-invalid');
+    el.removeAttribute('aria-invalid');
+  }
+
+  function validate() {
+    var firstBad = null;
+    REQUIRED.forEach(function (r) {
+      var el = document.getElementById(r.id);
+      if (!el) return;
+      if (!el.value.trim()) {
+        setError(el, r.msg);
+        if (!firstBad) firstBad = el;
+      } else {
+        clearError(el);
+      }
+    });
+
+    var emailEl = document.getElementById('reqEmail');
+    if (emailEl && emailEl.value.trim() && !EMAIL_RE.test(emailEl.value.trim())) {
+      setError(emailEl, '이메일 주소 형식을 확인해 주세요.');
+      if (!firstBad) firstBad = emailEl;
+    }
+
+    if (firstBad) {
+      firstBad.focus();
+      var wrap = fieldOf(firstBad);
+      if (wrap && wrap.scrollIntoView) wrap.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      return false;
+    }
+    return true;
+  }
+
+  /* ---------- 전송 ---------- */
+  function buildPayload() {
+    return {
+      date: picked || '',
+      time: document.getElementById('reqTime').value.trim(),
+      org: document.getElementById('reqOrg').value.trim(),
+      topic: topicInput.value.trim(),
+      manager: document.getElementById('reqManager').value.trim(),
+      phone: document.getElementById('reqPhone').value.trim(),
+      email: document.getElementById('reqEmail').value.trim(),
+      note: document.getElementById('reqNote').value.trim()
+    };
+  }
+
+  function buildMailto(p) {
+    var subject = '[강의의뢰] ' + (p.date || '날짜 미정(협의)') + ' · ' + p.org + ' (' + p.manager + ' 님)';
+    var body = [
+      '희망 날짜 : ' + (p.date || '날짜 미정(협의)'),
+      '강의 시간 : ' + p.time,
+      '기관 / 기업명 : ' + p.org,
+      '강의 주제 : ' + p.topic,
+      '담당자 : ' + p.manager,
+      '연락처 : ' + p.phone,
+      '이메일 : ' + p.email,
+      '대상 인원 · 요청사항 : ' + (p.note || '(없음)')
+    ].join('\n');
+    return 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  }
+
+  function showSendError(msg, mailto) {
+    sendError.innerHTML = '';
+    var p = document.createElement('p');
+    p.textContent = msg;
+    var a = document.createElement('a');
+    a.href = mailto;
+    a.textContent = '메일로 의뢰 보내기';
+    sendError.appendChild(p);
+    sendError.appendChild(a);
+    sendError.hidden = false;
+    sendError.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+
+  function showDone(p) {
+    summaryEl.innerHTML = '';
+    [
+      ['희망 날짜', pickedLabel],
+      ['강의 시간', p.time],
+      ['기관 / 기업명', p.org],
+      ['담당자', p.manager],
+      ['연락처', p.phone]
+    ].forEach(function (row) {
+      var li = document.createElement('li');
+      var k = document.createElement('span');
+      k.textContent = row[0];
+      var v = document.createElement('strong');
+      v.textContent = row[1];
+      li.appendChild(k);
+      li.appendChild(v);
+      summaryEl.appendChild(li);
+    });
+    goStep(3);
+    modal.scrollTop = 0;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    sendError.hidden = true;
+    sendError.innerHTML = '';
+
+    if (!validate()) return;
+
+    var payload = buildPayload();
+    var mailto = buildMailto(payload);
+
+    if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.indexOf('http') !== 0) {
+      showSendError('접수 연결(Apps Script) 주소가 아직 설정되지 않았습니다. 아래 메일 링크로 먼저 보내 주세요.', mailto);
+      return;
+    }
+
+    var label = submitBtn.querySelector('.req-submit-label');
+    submitBtn.disabled = true;
+    if (label) label.textContent = '보내는 중…';
+
+    fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    }).then(function () {
+      showDone(payload);
+    }).catch(function () {
+      showSendError('전송이 되지 않았습니다. 네트워크를 확인하신 뒤, 아래 메일 링크로도 보내실 수 있습니다.', mailto);
+    }).then(function () {
+      submitBtn.disabled = false;
+      if (label) label.textContent = '의뢰 보내기';
+    });
+  });
+
+  /* Esc·Tab 처리 + 첫 렌더 */
+  renderCal();
+})();
 </script>
 
 </body>
