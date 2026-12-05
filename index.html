@@ -157,20 +157,38 @@ section[id]{scroll-margin-top:88px}
 }
 .hero h1 .line{display:block}
 .hero h1 .accent{color:var(--purple)}
-.hero-sub{margin-top:24px;max-width:560px;font-size:clamp(.97rem,1.5vw,1.06rem);line-height:1.82;color:#4E4F60}
-.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;max-width:560px}
+/* 히어로 왼쪽 영역의 공통 폭 — 아래 카드 두 장 래퍼(.hero-cards)와 같은 640px.
+   좁은 화면에서는 히어로 칼럼 폭(100%)에 맞춘다. 네 블록이 같은 식을 쓰므로
+   문단·해시태그 줄·버튼 줄·카드 두 장의 오른쪽 끝선이 항상 일치한다. */
+.hero-sub{margin-top:24px;max-width:min(100%,640px);font-size:clamp(.97rem,1.5vw,1.06rem);line-height:1.82;color:#4E4F60}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;max-width:min(100%,640px)}
 .tag{
   padding:6px 13px;border:1px solid #E3DED1;border-radius:999px;background:rgba(255,255,255,.6);
   font-size:.83rem;font-weight:600;color:#3F3E58;letter-spacing:-.01em;
 }
-/* 히어로 버튼 — 위 문단·태그 칩과 같은 폭(560px)에서 2열 균등 분할.
-   '강의 기록 보기'의 오른쪽 끝선이 위 #해커톤 칩의 오른쪽 끝선과 수직으로 맞는다. */
-.hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:34px;width:100%;max-width:560px}
+/* 히어로 버튼 — 위 문단·태그 칩과 같은 폭(640px)에서 2열 균등 분할.
+   '강의 기록 보기'의 오른쪽 끝선이 위 마지막 칩의 오른쪽 끝선과 수직으로 맞는다. */
+.hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:34px;width:100%;max-width:min(100%,640px)}
 .hero-actions .btn{width:100%;white-space:nowrap}
-/* 칩 줄의 마지막 칩(#해커톤)을 오른쪽 끝선까지 붙여 버튼 끝선과 맞춘다.
+/* 칩 줄의 마지막 칩(#AI리터러시)을 오른쪽 끝선까지 붙여 버튼 끝선과 맞춘다.
    칩이 두 줄로 접히는 좁은 화면에서는 줄마다 벌어지므로 넓은 화면에서만 적용한다. */
 @media (min-width:621px){
   .hero-tags{justify-content:space-between}
+}
+/* 6개 칩이 한 줄에 들어가지 않는 좁은 폭 — 칩을 조금 줄여 한 줄을 유지하고 끝선을 맞춘다.
+   (560~620px: 히어로 한 칼럼에 폭이 모자라 5+1로 어색하게 접히는 구간 /
+    621~700px: 한 칼럼 / 1041~1138px: 프로필 카드와 2칼럼이라 왼쪽이 좁아지는 구간) */
+@media (min-width:560px) and (max-width:620px){
+  .hero-tags{justify-content:space-between;gap:4px}
+  .tag{font-size:.74rem;padding:4px 8px}
+}
+@media (min-width:621px) and (max-width:700px){
+  .hero-tags{gap:6px}
+  .tag{font-size:.78rem;padding:5px 9px}
+}
+@media (min-width:1041px) and (max-width:1138px){
+  .hero-tags{gap:5px}
+  .tag{font-size:.75rem;padding:4px 8px}
 }
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
@@ -193,7 +211,7 @@ section[id]{scroll-margin-top:88px}
    같은 카드 틀·같은 타일 크기로 짝을 맞춰 데스크톱은 좌우, 모바일은 세로로 쌓는다 */
 .hero-cards{
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;
-  margin-top:32px;max-width:640px;
+  margin-top:32px;max-width:min(100%,640px);
 }
 .hero-card{
   display:flex;align-items:center;gap:14px;
@@ -767,6 +785,7 @@ section[id]{scroll-margin-top:88px}
             <span class="tag">#업무자동화</span>
             <span class="tag">#바이브코딩워크숍</span>
             <span class="tag">#해커톤</span>
+            <span class="tag">#AI리터러시</span>
           </div>
 
           <div class="hero-actions">
