@@ -200,8 +200,8 @@ function buildSummary_() {
       if (hasEtc) buckets[key]['기타']++;
     });
 
-    var idea = String(row[columnIndex_('q8')] || '').trim();
-    if (idea) out.ideas.push({ text: idea.substring(0, 400), at: String(row[0] || '').substring(11, 16) });
+    var idea = cellText_(row[columnIndex_('q8')]).trim();
+    if (idea) out.ideas.push({ text: idea.substring(0, 400), at: cellText_(row[0]).substring(11, 16) });
   });
 
   ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q9'].forEach(function (key) {
@@ -233,7 +233,7 @@ function buildCsv_() {
   rows.forEach(function (row) {
     if (!row[0] && !row[1]) return;
     var cells = row.filter(function (_, i) { return hide.indexOf(i) < 0; });
-    lines.push(cells.map(csvCell_).join(','));
+    lines.push(cells.map(function(v){ return csvCell_(cellText_(v)); }).join(','));
   });
   return lines.join('\r\n');
 }
@@ -328,6 +328,15 @@ function join_(v) {
 function clean(v) {
   if (v === null || v === undefined) return '';
   return String(v).replace(/^\s+/, '').replace(/\s+$/, '');
+}
+
+/** 시트 셀 값을 글자로 (날짜 셀은 'yyyy-MM-dd HH:mm:ss' 로) */
+function cellText_(v) {
+  if (v === null || v === undefined) return '';
+  if (Object.prototype.toString.call(v) === '[object Date]') {
+    return Utilities.formatDate(v, TIMEZONE, 'yyyy-MM-dd HH:mm:ss');
+  }
+  return String(v);
 }
 
 function nowText_() {
