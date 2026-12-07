@@ -3,9 +3,12 @@
 2026-12-08(화) 13:00~16:00, 홍성군노인종합복지관 4주 바이브 코딩 1회차 현장에서 쓰는 업무 수요조사 웹앱입니다.
 본 홈페이지(`/`)와는 독립된 페이지이며, 이 폴더만 지우면 원래 상태로 돌아갑니다.
 
-- 페이지: <https://ieum-ax-lab.vercel.app/hongseong>
-- 응답 저장소(구글 시트): `홍성군_업무수요조사_DB`
-  <https://docs.google.com/spreadsheets/d/1DWT2ME6R5Z5kvvr3XAhBvW8dyxPulZYmiIVVmLj7Rjw/edit>
+| 항목 | 값 |
+| --- | --- |
+| 페이지 | <https://ieum-ax-lab.vercel.app/hongseong> |
+| 앱스크립트 웹 앱 | `https://script.google.com/macros/s/AKfycbw45R7PiTt3b9YGLV8WkuviAUCzO8lRGcq2M3agmiW4HMufWUT9IBGgkWTJSTU_l0Zynw/exec` |
+| 응답 시트 | `홍성군_업무수요조사_DB` <https://docs.google.com/spreadsheets/d/1DWT2ME6R5Z5kvvr3XAhBvW8dyxPulZYmiIVVmLj7Rjw/edit> |
+| QR (수업용) | `documents/hongseong-qr.png` (800×800, 위 페이지로 연결) |
 
 ## 파일
 
@@ -26,19 +29,21 @@
 - 시트에는 1~10번 문항 + `응답ID`(두 번 눌림 방지)가 1행씩 쌓입니다.
 - 성함·닉네임(10번)은 **시트에만** 저장되고, 현황 화면·CSV에는 나가지 않습니다.
 - 집계는 Apps Script에서 하므로 참석자 기기에는 데이터가 남지 않습니다.
+- 시트 시간대는 `Asia/Seoul`로 맞춰 두었습니다(제출시각이 한국 시각으로 기록·표시).
 
-## 연결 (1회)
+## 코드를 고칠 때
 
-1. 시트 열기 → **확장 프로그램 → Apps Script**
-2. `apps-script-Code.gs` 전체를 `Code.gs`에 붙여넣고 저장
-3. **배포 → 새 배포 → 웹 앱** — 다음 사용자로 실행 `나`, 액세스 권한 `모든 사용자` → 배포 → 권한 허용
-4. 나온 `…/exec` 주소를 `index.html`의 `DEFAULT_API_URL` 에 넣고 다시 배포
-   (임시로는 페이지 아래 **강사용 설정**에 붙여넣어도 그 기기에서 바로 연결됩니다)
+1. `apps-script-Code.gs` 수정 → 시트의 **확장 프로그램 → Apps Script**에 붙여넣고 저장
+2. **배포 → 배포 관리 → 수정(연필) → 버전: 새 버전 → 배포** (주소는 그대로)
+3. `index.html`을 고치면 git push 후 Vercel이 자동 배포합니다.
 
-> 코드를 고치면 **배포 → 배포 관리 → 수정 → 새 버전** 으로 다시 배포해야 반영됩니다.
+## 수업 뒤 닫기
 
-## 운영 메모
+`index.html`의 `DEFAULT_API_URL`을 빈 문자열로 바꿔 다시 배포하면 페이지가 응답을 받지 않습니다
+(시트·스크립트는 그대로 보관). 완전히 정리하려면 Apps Script 프로젝트와 시트를 삭제합니다.
+
+## 비고
 
 - 현황 탭은 20초마다 자동 새로고침합니다. 수업 중 큰 화면에 띄워 두면 됩니다.
-- 응답이 0건이면 각 카드에 "아직 응답이 없습니다"가 표시됩니다.
-- 수업 뒤에는 `index.html`의 `DEFAULT_API_URL`을 비우고 다시 배포하면 페이지가 조용히 닫힙니다(시트·스크립트는 그대로 보관).
+- 웹 앱 주소를 모르는 기기에서도 열리도록 `index.html`에 주소를 넣어 두었습니다.
+  주소를 바꿀 때는 화면 아래 **강사용 설정**에서 이 기기만 바꿀 수도 있습니다.
