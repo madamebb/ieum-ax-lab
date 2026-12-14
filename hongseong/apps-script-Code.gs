@@ -24,6 +24,7 @@
  *      '공용앱_설계설문' 탭에 1행씩 누적 (1회차 응답·로직은 그대로)
  *        - doPost : payload.formType === 'portal'  →  savePortal_
  *        - doGet ?action=portal_summary → 설계 응답 집계 JSON (17번 제외)
+ *          · 보기에 없는 값('기타: …')은 '기타'로 세고, 적힌 문구는 etcText 로 돌려줍니다.
  *        - doGet ?action=portal_csv     → 설계 응답 CSV (17번 제외)
  *
  *  이미 배포된 웹 앱에 이 기능을 더할 때
@@ -450,6 +451,38 @@ function portalCol_(key) {
   return i < 0 ? -1 : i + 1;
 }
 
+/**
+ * 셀 하나를 { opts:[보기], note:'직접 입력문', hasEtc:bool } 로 나눕니다.
+ * 저장 형태: '사례관리·상담 | 기타: 운영지원팀'
+ * 직접 입력문에 ' | '가 들어 있어도 잘리지 않도록, '기타:' 뒤는 통째로 note 로 봅니다.
+ */
+function portalParseCell_(cell) {
+  var s = cellText_(cell);
+  var out = { opts: [], note: '', hasEtc: false };
+  var head = s;
+  var m = s.match(/기타\s*[:：]\s*/);
+  if (m) {
+    out.hasEtc = true;
+    head = s.slice(0, m.index);
+    out.note = s.slice(m.index + m[0].length).trim();
+  }
+  head.split(PORTAL_SEP).forEach(function (p) {
+    var v = p.trim();
+    if (v) out.opts.push(v);
+  });
+  return out;
+}
+
+/** 응답자 부서 — 1번 답의 앞 보기, 없으면 직접 입력한 부서명 */
+function portalDept_(cell) {
+  var parsed = portalParseCell_(cell);
+  for (var i = 0; i < parsed.opts.length; i++) {
+    var v = parsed.opts[i].replace(/^기타\s*[:：]?\s*/, '').trim();
+    if (v) return v;
+  }
+  return parsed.note;
+}
+
 /** 설계 설문 탭을 찾고, 없으면 만들고 헤더를 채웁니다. */
 function getPortalSheet_() {
   var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
@@ -536,7 +569,8 @@ function buildPortalSummary_() {
     total: 0,
     updatedAt: nowText_(),
     choice: {},
-    texts: {}
+    texts: {},
+    etcText: {}
   };
 
   var buckets = {};
@@ -546,6 +580,7 @@ function buildPortalSummary_() {
     b['기타'] = 0;
     buckets[k] = b;
     out.choice[k] = [];
+    out.etcText[k] = [];
   });
   PORTAL_TEXT_KEYS.forEach(function (k) { out.texts[k] = []; });
 
@@ -553,19 +588,36 @@ function buildPortalSummary_() {
     if (!row[0] && !row[1]) return;
     out.total++;
 
-    var dept = cellText_(row[portalCol_('q1')]).trim();
-    dept = dept.replace(/^기타\s*[:：]?\s*/, '').trim();
+    var at = cellText_(row[0]).substring(11, 16);
+    var dept = portalDept_(row[portalCol_('q1')]).trim();
 
     PORTAL_CHOICE_KEYS.forEach(function (k) {
       var cell = cellText_(row[portalCol_(k)]).trim();
       if (!cell) return;
-      var parts = cell.split(PORTAL_SEP);
-      parts.forEach(function (p) {
+
+      var parsed = portalParseCell_(cell);
+      var extra = [];
+
+      parsed.opts.forEach(function (p) {
         var base = p.replace(/^기타\s*[:：]?\s*/, '').trim();
         if (!base) return;
         if (PORTAL_OPTIONS[k].indexOf(base) >= 0) buckets[k][base]++;
-        else buckets[k]['기타']++;
+        else extra.push(base);   /* 보기에 없는 값도 '기타'로 */
       });
+      if (parsed.note) extra.push(parsed.note);
+
+      if (parsed.hasEtc || extra.length) {
+        buckets[k]['기타']++;
+        extra.forEach(function (t) {
+          if (out.etcText[k].length < 120) {
+            out.etcText[k].push({
+              text: t.substring(0, 300),
+              at: at,
+              dept: dept.substring(0, 30)
+            });
+          }
+        });
+      }
     });
 
     PORTAL_TEXT_KEYS.forEach(function (k) {
@@ -574,7 +626,7 @@ function buildPortalSummary_() {
       if (out.texts[k].length < 80) {
         out.texts[k].push({
           text: t.substring(0, 1200),
-          at: cellText_(row[0]).substring(11, 16),
+          at: at,
           dept: dept.substring(0, 30)
         });
       }
@@ -592,6 +644,9 @@ function buildPortalSummary_() {
 
   PORTAL_TEXT_KEYS.forEach(function (k) {
     out.texts[k] = out.texts[k].reverse();  /* 최신 순 */
+  });
+  PORTAL_CHOICE_KEYS.forEach(function (k) {
+    out.etcText[k] = out.etcText[k].reverse();  /* 최신 순 */
   });
 
   return out;

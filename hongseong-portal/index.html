@@ -222,14 +222,25 @@ h1{
 .opt.etc{color:var(--ink-3)}
 .opt.etc[data-on="1"]{color:var(--purple)}
 
-.etcbox{margin-top:11px}
-.etcbox[hidden]{display:none}
+/* 선택지 아래 상시 직접 입력 칸 */
+.notebox{
+  margin-top:11px;border:1px dashed #DDD6C7;border-radius:12px;
+  background:#FCFAF5;padding:9px 11px 10px;transition:.15s;
+}
+.notebox:focus-within{border-color:#C6BFF0;background:#FBF9FF}
+.notebox[data-on="1"]{border-color:#C9C2EE;border-style:solid;background:#FAF8FF}
+.note-label{
+  display:block;font-size:11.5px;font-weight:700;letter-spacing:.03em;
+  color:#8B8398;margin:0 0 5px;cursor:pointer;
+}
+.notebox[data-on="1"] .note-label{color:var(--indigo)}
 input.t,textarea.t{
   width:100%;border:1px solid var(--line);border-radius:11px;background:#FEFDFB;
   padding:11px 13px;font:inherit;font-size:15px;color:var(--ink);
   resize:vertical;transition:.13s;
 }
 input.t:focus,textarea.t:focus{outline:none;border-color:var(--indigo);box-shadow:0 0 0 3px rgba(79,70,229,.10);background:#fff}
+input.t.note{border-color:#EAE3D5;background:#fff;font-size:14.5px;padding:9px 11px}
 textarea.t{min-height:96px;line-height:1.68}
 textarea.t.tall{min-height:140px}
 .hintline{margin:7px 0 0;font-size:12.5px;color:var(--ink-3)}
@@ -333,6 +344,22 @@ textarea.t.tall{min-height:140px}
 }
 .chip b{color:var(--purple);font-variant-numeric:tabular-nums}
 
+/* etc · 직접 입력 배지 */
+.etc-list{margin:14px 0 0;padding:12px 0 0;border-top:1px dashed var(--line)}
+.etc-title{margin:0 0 8px;font-size:11.5px;font-weight:700;letter-spacing:.03em;color:var(--ink-3)}
+.etc-title b{color:var(--purple);font-variant-numeric:tabular-nums;margin-left:4px}
+.etc-badges{display:flex;flex-wrap:wrap;gap:6px}
+.etc-badge{
+  display:inline-flex;align-items:baseline;gap:6px;max-width:100%;
+  border:1px solid var(--line);background:#FBFAF7;border-radius:8px;
+  padding:4px 9px;font-size:12.5px;line-height:1.5;color:var(--ink-2);
+  word-break:break-word;
+}
+.etc-badge .d{
+  color:var(--purple);background:#F1EFFB;border-radius:4px;
+  padding:1px 5px;font-size:11px;font-weight:700;white-space:nowrap;
+}
+
 /* text answers */
 .specs{display:grid;grid-template-columns:1fr;gap:10px}
 @media (min-width:680px){.specs{grid-template-columns:1fr 1fr}}
@@ -420,6 +447,7 @@ dialog::backdrop{background:rgba(36,31,51,.48)}
       <li><b>17</b>문항</li>
       <li><b>3</b>개 모듈</li>
       <li>1번(소속)만 필수 · 나머지는 아는 만큼</li>
+      <li>보기에 없으면 <b>직접 입력</b></li>
     </ul>
   </div>
 </header>
@@ -438,7 +466,7 @@ dialog::backdrop{background:rgba(36,31,51,.48)}
   <!-- ============ 설문 ============ -->
   <section class="panel" id="surveyPanel" role="tabpanel" aria-labelledby="tabSurvey">
     <p class="lead">
-      <span>1번(소속)만 필수입니다 · 모르는 항목은 비워 두셔도 됩니다</span>
+      <span>1번(소속)만 필수입니다 · 보기에 없거나 덧붙일 내용은 ‘기타 · 보충 직접 입력’에 적어 주세요</span>
       <span class="count"><span id="ansCount">0</span> / 17 응답</span>
     </p>
 
@@ -540,9 +568,10 @@ var SECTIONS = [
     id:'sec1', no:'01', short:'기본 정보', kicker:'SECTION 01', title:'기본 정보 & 포털 전체 방향', qfrom:1, qto:5,
     guide:'<b>포털 첫 화면</b>(누가 들어와서 무엇을 먼저 보는지)과 2~4회차 수업 배분',
     questions:[
-      { id:'q1', n:1, type:'single', required:true, etc:true,
+      { id:'q1', n:1, type:'single', required:true,
         title:'소속 · 담당 업무 영역',
-        hint:'하나만 골라 주세요 — 같은 부서 답변끼리 묶어서 읽습니다',
+        hint:'하나만 골라 주세요 — 보기에 없으면 아래 직접 입력에 부서명을 적어 주세요',
+        notePlaceholder:'예: 운영지원팀, 평생교육팀 등',
         options:['프로그램 기획·운영','사례관리·상담','재가·돌봄·경로식당','행정·회계·홍보','노인일자리·사회참여','응급안전·시설관리'] },
       { id:'q2', n:2, type:'multi',
         title:'현재 주로 사용하는 내부 소통·공유 도구',
@@ -715,33 +744,44 @@ function buildQuestion(q){
     var oneCol = q.cols === 1 || (q.type === 'single' && q.options.length === 3);
     var opts = el('div','opts' + (oneCol ? ' one' : ''));
     q.options.forEach(function(label){
-      opts.appendChild(optButton(q, card, label, false));
+      opts.appendChild(optButton(q, card, label));
     });
-    if (q.etc) opts.appendChild(optButton(q, card, '기타 (직접 입력)', true));
     card.appendChild(opts);
-
-    if (q.etc){
-      var box = el('div','etcbox');
-      box.hidden = true;
-      var ti = el('input','t');
-      ti.type = 'text';
-      ti.placeholder = '부서명 또는 업무 영역을 적어 주세요';
-      ti.maxLength = 60;
-      ti.addEventListener('input', function(){
-        state[q.id + 'etc'] = ti.value;
-        updateCount();
-      });
-      box.appendChild(ti);
-      card.appendChild(box);
-      card._etcBox = box;
-      card._etcInput = ti;
-    }
+    card.appendChild(noteBox(q, card));
   }
   return card;
 }
 
-function optButton(q, card, label, isEtc){
-  var b = el('label','opt' + (q.type === 'multi' ? ' multi' : '') + (isEtc ? ' etc':''));
+/* 선택지 아래에 항상 열려 있는 직접 입력 칸 */
+function noteBox(q, card){
+  var box = el('div','notebox');
+  box.dataset.on = '0';
+
+  var lab = el('label','note-label','기타 · 보충 직접 입력');
+  lab.htmlFor = 'note-' + q.id;
+  box.appendChild(lab);
+
+  var ti = el('input','t note');
+  ti.type = 'text';
+  ti.id = 'note-' + q.id;
+  ti.placeholder = q.notePlaceholder || '보기에 없거나 덧붙일 내용이 있으면 여기에 적어 주세요 (선택)';
+  ti.maxLength = 200;
+  ti.autocomplete = 'off';
+  ti.addEventListener('input', function(){
+    state[q.id + 'etc'] = ti.value;
+    box.dataset.on = ti.value.trim() ? '1' : '0';
+    card.classList.remove('invalid');
+    updateCount();
+  });
+  box.appendChild(ti);
+
+  card._noteBox = box;
+  card._noteInput = ti;
+  return box;
+}
+
+function optButton(q, card, label){
+  var b = el('label','opt' + (q.type === 'multi' ? ' multi' : ''));
   b.appendChild(el('span','mk'));
   b.appendChild(el('span','', label));
 
@@ -750,31 +790,14 @@ function optButton(q, card, label, isEtc){
 
     if (q.type === 'multi'){
       var arr = state[q.id] || [];
-      if (isEtc){
-        if (b.dataset.on === '1'){
-          b.dataset.on = '0';
-          if (card._etcBox){ card._etcBox.hidden = true; card._etcInput.value = ''; }
-          state[q.id] = (state[q.id] || []).filter(function(x){ return x.indexOf('기타') !== 0; });
-        } else {
-          b.dataset.on = '1';
-          if (card._etcBox){ card._etcBox.hidden = false; setTimeout(function(){ card._etcInput.focus(); }, 40); }
-        }
-      } else {
-        var i = arr.indexOf(label);
-        if (i >= 0){ arr.splice(i,1); b.dataset.on = '0'; }
-        else { arr.push(label); b.dataset.on = '1'; }
-        state[q.id] = arr;
-      }
+      var i = arr.indexOf(label);
+      if (i >= 0){ arr.splice(i,1); b.dataset.on = '0'; }
+      else { arr.push(label); b.dataset.on = '1'; }
+      state[q.id] = arr;
     } else {
       card.querySelectorAll('.opt').forEach(function(o){ o.dataset.on = '0'; });
       b.dataset.on = '1';
-      if (isEtc){
-        if (card._etcBox){ card._etcBox.hidden = false; setTimeout(function(){ card._etcInput.focus(); }, 40); }
-        state[q.id] = '기타';
-      } else {
-        if (card._etcBox){ card._etcBox.hidden = true; card._etcInput.value = ''; state[q.id + 'etc'] = ''; }
-        state[q.id] = label;
-      }
+      state[q.id] = label;
     }
     card.classList.remove('invalid');
     updateCount();
@@ -809,10 +832,22 @@ function updateCount(){
 function hasAnswer(q){
   var v = state[q.id];
   if (q.type === 'text' || q.type === 'short') return !!(v && String(v).trim());
-  if (q.type === 'multi') return !!(v && v.length);
-  if (!v) return false;
-  if (v === '기타') return !!(state[q.id + 'etc'] || '').trim();
-  return true;
+  var note = (state[q.id + 'etc'] || '').trim();
+  if (q.type === 'multi') return !!((v && v.length) || note);
+  return !!(v || note);
+}
+
+/* 문항 값 — 선택지 + 직접 입력('기타: …') */
+function answerValue(q){
+  var note = (state[q.id + 'etc'] || '').trim();
+  if (q.type === 'multi'){
+    var arr = (state[q.id] || []).slice();
+    if (note) arr.push('기타: ' + note);
+    return arr;
+  }
+  var v = state[q.id] || '';
+  if (!note) return v;
+  return v ? v + ' | 기타: ' + note : '기타: ' + note;
 }
 
 /* 섹션 이동 칩 */
@@ -875,9 +910,8 @@ form.addEventListener('submit', function(ev){
     answers: {}
   };
   ALL_Q.forEach(function(q){
-    if (q.type === 'multi') payload.answers[q.id] = state[q.id] || [];
-    else if (q.type === 'single') payload.answers[q.id] = singleVal(q.id);
-    else payload.answers[q.id] = (state[q.id] || '').trim();
+    if (q.type === 'text' || q.type === 'short') payload.answers[q.id] = (state[q.id] || '').trim();
+    else payload.answers[q.id] = answerValue(q);
   });
 
   submitBtn.disabled = true;
@@ -916,16 +950,6 @@ function hideSendMsg(){
   var box = document.getElementById('sendMsg');
   box.hidden = true;
   box.textContent = '';
-}
-
-function singleVal(k){
-  var v = state[k];
-  if (!v) return '';
-  if (v === '기타'){
-    var t = (state[k + 'etc'] || '').trim();
-    return t ? '기타: ' + t : '기타';
-  }
-  return v;
 }
 
 function makeId(){
@@ -1194,8 +1218,10 @@ function renderDash(d){
   DASH_PLAN.forEach(function(sec){
     (sec.cards || []).forEach(function(c){
       var rows = (d.choice && d.choice[c.k]) || [];
+      var etcs = (d.etcText && d.etcText[c.k]) || [];
       if (c.kind === 'chips') renderChips(c.k, rows);
       else renderBars(c.k, rows, total);
+      renderEtc(c.k, etcs);
     });
     (sec.texts || []).forEach(function(c){
       renderTexts(c.k, (d.texts && d.texts[c.k]) || []);
@@ -1232,6 +1258,26 @@ function renderChips(key, rows){
     c.innerHTML = esc(row.label) + ' <b>' + (row.count||0) + '</b>';
     box.appendChild(c);
   });
+}
+
+/* 막대·칩 아래 — '기타 · 직접 입력'으로 들어온 내용 */
+function renderEtc(key, items){
+  var box = document.getElementById('fill-' + key);
+  if (!box || !items || !items.length) return;
+  var empty = box.querySelector('.empty');
+  if (empty) box.innerHTML = '';
+
+  var wrap = el('div','etc-list');
+  wrap.appendChild(el('p','etc-title','기타 · 직접 입력 <b>' + items.length + '</b>'));
+  var line = el('div','etc-badges');
+  items.forEach(function(it){
+    var chip = el('span','etc-badge');
+    if (it.dept) chip.appendChild(el('span','d', esc(it.dept)));
+    chip.appendChild(document.createTextNode(String(it.text || '')));
+    line.appendChild(chip);
+  });
+  wrap.appendChild(line);
+  box.appendChild(wrap);
 }
 
 function renderTexts(key, items){
