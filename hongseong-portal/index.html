@@ -1272,8 +1272,9 @@ function renderEtc(key, items){
   var line = el('div','etc-badges');
   items.forEach(function(it){
     var chip = el('span','etc-badge');
-    if (it.dept) chip.appendChild(el('span','d', esc(it.dept)));
-    chip.appendChild(document.createTextNode(String(it.text || '')));
+    var text = String(it.text || '');
+    if (it.dept && it.dept !== text) chip.appendChild(el('span','d', esc(it.dept)));
+    chip.appendChild(document.createTextNode(text));
     line.appendChild(chip);
   });
   wrap.appendChild(line);
