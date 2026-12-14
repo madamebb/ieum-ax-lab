@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2F2A5B">
 <title>홍성군노인종합복지관 · 기관 공용 포털 실무 설계 질문지</title>
-<meta name="description" content="홍성군노인종합복지관 2회차(2026.12.15) 현장에서 쓰는 기관 공용 포털 실무 설계 질문지. 5개 섹션 17문항, 7분이면 끝납니다.">
+<meta name="description" content="홍성군노인종합복지관 2회차(2026.12.15) 현장에서 쓰는 기관 공용 포털 실무 설계 질문지. 5개 섹션 20문항, 10분이면 끝납니다.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -76,6 +76,11 @@ h1{
   font-size:14px;color:#DDD9F0;line-height:1.7;
 }
 .topnote strong{color:#fff;font-weight:600}
+.topnote-more{
+  margin:12px 0 0;padding:12px 0 0;border-top:1px dashed rgba(255,255,255,.16);
+  color:#E6E3F5;
+}
+.topnote-more strong{color:#fff;font-weight:700}
 .facts{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 0;padding:0;list-style:none}
 .facts li{
   font-size:12px;color:#E4E1F5;border:1px solid rgba(255,255,255,.18);
@@ -441,10 +446,11 @@ dialog::backdrop{background:rgba(36,31,51,.48)}
       만족도·욕구조사 통계기, 행사·공간 예약 보드, 월간 실적 대시보드 — 이 세 모듈을
       <strong>실제 기관 공용 포털</strong>로 만들기 전에 현장의 숫자와 규칙을 받아 두겠습니다.
       여기 적어 주신 답이 그대로 앱의 화면·입력칸·보고서 양식이 됩니다.
+      <p class="topnote-more"><strong>시간은 충분히 드립니다.</strong> 보기에 없는 우리 부서만의 규칙, 실제 쓰는 양식, 예외 상황 등을 <strong>최대한 구체적으로</strong> 적어 주세요. 적어 주신 내용 그대로 실제 앱 화면과 입력 규칙이 됩니다.</p>
     </div>
     <ul class="facts">
       <li><b>5</b>개 섹션</li>
-      <li><b>17</b>문항</li>
+      <li><b>20</b>문항</li>
       <li><b>3</b>개 모듈</li>
       <li>1번(소속)만 필수 · 나머지는 아는 만큼</li>
       <li>보기에 없으면 <b>직접 입력</b></li>
@@ -466,8 +472,8 @@ dialog::backdrop{background:rgba(36,31,51,.48)}
   <!-- ============ 설문 ============ -->
   <section class="panel" id="surveyPanel" role="tabpanel" aria-labelledby="tabSurvey">
     <p class="lead">
-      <span>1번(소속)만 필수입니다 · 보기에 없거나 덧붙일 내용은 ‘기타 · 보충 직접 입력’에 적어 주세요</span>
-      <span class="count"><span id="ansCount">0</span> / 17 응답</span>
+      <span>1번(소속)만 필수 · 보기에 없거나 덧붙일 내용은 아래 ‘기타 · 보충 직접 입력’ 칸에</span>
+      <span class="count"><span id="ansCount">0</span> / <span id="ansTotal">20</span> 응답</span>
     </p>
 
     <div id="sendGate"></div>
@@ -481,7 +487,7 @@ dialog::backdrop{background:rgba(36,31,51,.48)}
         </button>
         <p class="privacy">
           <span aria-hidden="true">🔒</span>
-          <span><b>17번 성함·닉네임은 강사 확인용으로만 저장</b>되고, 실시간 현황 화면과 내려받는 자료에는 표시하지 않습니다. 어르신 성함·연락처 같은 개인정보는 적지 마세요.</span>
+          <span><b>20번 성함·닉네임은 강사 확인용으로만 저장</b>되고, 실시간 현황 화면과 내려받는 자료에는 표시하지 않습니다. 어르신 성함·연락처 같은 개인정보는 적지 마세요.</span>
         </p>
         <p class="sendmsg" id="sendMsg" hidden></p>
       </div>
@@ -516,7 +522,7 @@ dialog::backdrop{background:rgba(36,31,51,.48)}
       <button class="btn btn-soft" id="refreshBtn" type="button">현황 새로고침</button>
       <button class="btn btn-ghost" id="csvBtn" type="button">강사용 CSV 내려받기</button>
     </div>
-    <p class="dash-note">성함·닉네임(17번)은 이 화면과 CSV에 포함되지 않습니다.<br>전체 응답은 강사 계정의 구글 시트 ‘공용앱_설계설문’ 탭에 저장됩니다.</p>
+    <p class="dash-note">성함·닉네임(20번)은 이 화면과 CSV에 포함되지 않습니다.<br>전체 응답은 강사 계정의 구글 시트 ‘공용앱_설계설문’ 탭에 저장됩니다.</p>
   </section>
 
   <div class="foot">
@@ -561,17 +567,16 @@ function withAction(url, action){
 }
 
 /* ============================================================
-   1. 문항 정의 — 5개 섹션 · 17문항
+   1. 문항 정의 — 5개 섹션 · 20문항
    ============================================================ */
 var SECTIONS = [
   {
-    id:'sec1', no:'01', short:'기본 정보', kicker:'SECTION 01', title:'기본 정보 & 포털 전체 방향', qfrom:1, qto:5,
+    id:'sec1', no:'01', short:'기본 정보', kicker:'SECTION 01', title:'기본 정보 & 포털 전체 방향', qfrom:1, qto:8,
     guide:'<b>포털 첫 화면</b>(누가 들어와서 무엇을 먼저 보는지)과 2~4회차 수업 배분',
     questions:[
       { id:'q1', n:1, type:'single', required:true,
         title:'소속 · 담당 업무 영역',
         hint:'하나만 골라 주세요 — 보기에 없으면 아래 직접 입력에 부서명을 적어 주세요',
-        notePlaceholder:'예: 운영지원팀, 평생교육팀 등',
         options:['프로그램 기획·운영','사례관리·상담','재가·돌봄·경로식당','행정·회계·홍보','노인일자리·사회참여','응급안전·시설관리'] },
       { id:'q2', n:2, type:'multi',
         title:'현재 주로 사용하는 내부 소통·공유 도구',
@@ -589,82 +594,97 @@ var SECTIONS = [
       { id:'q5', n:5, type:'single',
         title:'남은 3회기(2~4회차) 수업에서 개인 실습과 기관 공통 앱 비중은?',
         hint:'하나만 — 2회차 오늘부터 수업 시간 배분을 이 기준으로 잡습니다',
-        options:['내 업무용 개인 앱(70%) + 공용 앱 이해·테스트(30%)','개인 앱(50%) + 공용 앱 제작(50%)','공용 앱 완성 집중(70%) + 개인 앱 체험(30%)'] }
+        options:['내 업무용 개인 앱(70%) + 공용 앱 이해·테스트(30%)','개인 앱(50%) + 공용 앱 제작(50%)','공용 앱 완성 집중(70%) + 개인 앱 체험(30%)'] },
+      { id:'q6', n:6, type:'single',
+        title:'공간 예약·만족도 조사·월간 실적을 하나로 묶을 때의 공통 기준',
+        hint:'하나만 — 세 모듈이 같은 사업명으로 이어지는 방식을 정합니다',
+        cols:1,
+        options:['복지관 공식 사업명·담당자 마스터 목록을 두고 선택하면 3개 탭이 자동 연결','부서(팀) 단위로만 묶이고 세부 사업명은 각자 입력','각자 독립적으로 쓰되 한 화면(메뉴)에만 모아두면 됨'] },
+      { id:'q7', n:7, type:'single',
+        title:'직원분들이 통합 포털을 주로 쓸 환경',
+        hint:'하나만 — 화면 크기·버튼 밀도·사진 올리는 방식을 이 답으로 정합니다',
+        cols:1,
+        options:['사무실 PC 위주 (넓은 표·엑셀 복사·한글 작업 중 활용)','현장·외근 중 스마트폰 위주 (큰 버튼·사진 바로 올리기)','PC와 스마트폰 반반'] },
+      { id:'q8', n:8, type:'single',
+        title:'새 사업명·새 공간·새 설문을 추가하거나 잘못 올린 데이터를 고치는 권한',
+        hint:'하나만 — 3회차에 관리자 화면을 어디까지 만들지 정합니다',
+        cols:1,
+        options:['모든 직원이 자유롭게 등록·수정·삭제','등록은 전 직원, 수정·삭제는 작성자(또는 담당팀)만','총괄 관리자(운영지원·기획팀 등)만 마스터 항목 관리'] }
     ]
   },
   {
-    id:'sec2', no:'02', short:'모듈 ① 만족도', kicker:'SECTION 02 · 모듈 ①', title:'프로그램 만족도·욕구조사 통계기', qfrom:6, qto:9,
+    id:'sec2', no:'02', short:'모듈 ① 만족도', kicker:'SECTION 02 · 모듈 ①', title:'프로그램 만족도·욕구조사 통계기', qfrom:9, qto:12,
     guide:'<b>어르신용 응답 화면 · 직원 대리 입력창 · 결과보고서 자동 생성 양식</b>',
     questions:[
-      { id:'q6', n:6, type:'multi',
+      { id:'q9', n:9, type:'multi',
         title:'현재 만족도·욕구조사 진행 시 가장 큰 불편',
         hint:'해당하는 것을 모두 골라 주세요',
         options:['종이 설문지 걷어 엑셀 수기 입력(코딩)','어르신이 작은 글씨·문항을 어려워하심','사업마다 문항을 매번 새로 만들고 수정함','평균·백분율 계산 및 한글 결과보고서 문구 작성'] },
-      { id:'q7', n:7, type:'single',
+      { id:'q10', n:10, type:'single',
         title:'실제 현장에서 설문 응답은 어떤 방식으로 받나요?',
         hint:'하나만 — 응답 화면을 누구 손에 쥐여줄지가 달라집니다',
         options:['어르신이 스마트폰으로 직접 터치','직원이 종이로 받은 뒤 대리 입력','둘 다 상황에 따라 병행'] },
-      { id:'q8', n:8, type:'multi',
+      { id:'q11', n:11, type:'multi',
         title:'앱에 꼭 들어가야 할 기능',
         hint:'해당하는 것을 모두 골라 주세요 — 만드는 순서를 이걸로 정합니다',
         options:['어르신용 큰 글씨·5점 이모지/별점 화면','QR코드·카톡 공유 링크 즉시 생성','직원용 빠른 대리 입력 모드','결과보고서용 표·그래프·요약 문구 복사','엑셀 내려받기'] },
-      { id:'q9', n:9, type:'text', spec:true,
+      { id:'q12', n:12, type:'text', spec:true,
         title:'[상세 스펙] 보통 쓰시는 설문 문항 수·척도와, 결과보고서에 반드시 들어가야 하는 항목',
-        hint:'숫자로 적어 주시면 그대로 화면을 만듭니다',
-        placeholder:'예) 5점 척도 8문항 + 주관식 2문항. 결과보고서에는 만족도 평균, 참여자 연령·성별 분포, 원형·막대 그래프, 담당자 서명란까지 들어가야 합니다.',
+        hint:'숫자로 적어 주시면 그대로 화면을 만듭니다 — 문항 수·척도·보고서 항목명·마감일·예외 규칙까지 구체적으로',
+        placeholder:'예) 5점 척도 8문항 + 주관식 2문항. 결과보고서에는 만족도 평균, 참여자 연령·성별 분포, 원형·막대 그래프, 담당자 서명란까지 들어가야 합니다. 어르신께는 큰 글씨로 6문항만 묻고 나머지는 직원이 대리 입력합니다.',
         rows:5, maxlength:1200 }
     ]
   },
   {
-    id:'sec3', no:'03', short:'모듈 ② 예약 보드', kicker:'SECTION 03 · 모듈 ②', title:'복지관 공통 행사·일정 & 공간 예약 보드', qfrom:10, qto:12,
+    id:'sec3', no:'03', short:'모듈 ② 예약 보드', kicker:'SECTION 03 · 모듈 ②', title:'복지관 공통 행사·일정 & 공간 예약 보드', qfrom:13, qto:15,
     guide:'<b>예약 보드의 자원 목록과 예약 규칙</b> — 기존 전산망과 겹쳐 입력하지 않게 맞춥니다',
     questions:[
-      { id:'q10', n:10, type:'single',
+      { id:'q13', n:13, type:'single',
         title:'현재 강의실·강당·차량 등 공용 자원 예약은 어떻게 하고 계신가요?',
         hint:'하나만 — 새 보드가 기존 방식을 대체할지, 옆에서 거들지만 할지 갈립니다',
         options:['복지관 내부 전산망·그룹웨어에 이미 있음','공용 엑셀·한글 파일이나 화이트보드·종이 대장에 적음','담당자끼리 카톡·구두로 확인해 종종 겹침이 생김'] },
-      { id:'q11', n:11, type:'multi',
+      { id:'q14', n:14, type:'multi',
         title:'보드에 함께 띄우고 싶은 항목',
         hint:'해당하는 것을 모두 골라 주세요',
         cols:1,
         options:['강당·프로그램실·정보화실 등 강의실 예약','기관 공식 행사·외부 방문·회의 일정','공용 차량·장비(노트북·빔프로젝터) 대여 현황','기존 전산망 대체는 어렵고 ‘오늘·이번 주 현황 뷰어’만 필요'] },
-      { id:'q12', n:12, type:'text', spec:true,
+      { id:'q15', n:15, type:'text', spec:true,
         title:'[상세 스펙] 실제로 관리하는 공간·강의실·차량·장비 이름과, 예약할 때 꼭 함께 받아야 하는 규칙',
-        hint:'이름을 그대로 적어 주시면 보드에 그 칸이 그대로 생깁니다',
-        placeholder:'예) 1층 강당, 2층 프로그램실 A·B, 정보화실(16석), 스타렉스 차량. 예약 시 사용 인원, 빔·마이크 사용 여부, 담당자 승인 필요, 같은 공간 30분 전후 중복 금지.',
+        hint:'이름을 그대로 적어 주시면 보드에 그 칸이 그대로 생깁니다 — 예약 단위·중복 규칙·승인 절차까지 구체적으로',
+        placeholder:'예) 1층 강당(80석), 2층 프로그램실 A·B, 정보화실(16석), 스타렉스. 예약은 30분 단위, 같은 공간 30분 전후 중복 금지, 차량은 담당자 승인 필요, 행사 주간에는 강당 우선 사용. 지자체 순회 강사 방문일은 오전 고정.',
         rows:5, maxlength:1200 }
     ]
   },
   {
-    id:'sec4', no:'04', short:'모듈 ③ 실적', kicker:'SECTION 04 · 모듈 ③', title:'사업별 월간 운영 실적 취합 대시보드', qfrom:13, qto:15,
+    id:'sec4', no:'04', short:'모듈 ③ 실적', kicker:'SECTION 04 · 모듈 ③', title:'사업별 월간 운영 실적 취합 대시보드', qfrom:16, qto:18,
     guide:'<b>부서별 월간 입력 폼</b>과 <b>관장님·지자체 보고용 한 장 요약</b> — 매달 입력 부담을 줄이는 기준',
     questions:[
-      { id:'q13', n:13, type:'multi',
+      { id:'q16', n:16, type:'multi',
         title:'월간·분기별 실적 취합 시 가장 손이 많이 가는 부분',
         hint:'해당하는 것을 모두 골라 주세요',
         cols:1,
         options:['부서마다 보고 양식(엑셀/한글)이 달라 합치기 어려움','실인원·연인원·진행 횟수·예산 합산 오류 확인','기한 내 미제출 부서 확인 및 독촉','관장님·지자체 보고용 한 장 요약표 작성'] },
-      { id:'q14', n:14, type:'multi',
+      { id:'q17', n:17, type:'multi',
         title:'담당자가 매달 입력할 최소 항목으로 적절한 것',
         hint:'적게 유지하는 게 핵심입니다 — 실제로 매달 채울 수 있는 것만 골라 주세요',
         options:['사업명·담당자·진행 일시(횟수)','참여 인원(실인원·연인원 구분)','예산 집행액·잔액','주요 활동 한 줄 요약 및 현장 사진','비고·특이사항'] },
-      { id:'q15', n:15, type:'text', spec:true,
+      { id:'q18', n:18, type:'text', spec:true,
         title:'[상세 스펙] 우리 부서 실적 보고서에서 꼭 집계해야 하는 고유 지표·계산 기준',
-        hint:'마감일과 지자체 양식 특이사항이 특히 중요합니다',
-        placeholder:'예) 실인원은 월 1회 이상 참여자, 연인원은 회기별 참여 합계. 매달 25일까지 취합 마감. 지자체 보고는 군 양식(엑셀) 고정이라 항목 순서를 바꾸면 안 됩니다.',
+        hint:'마감일과 지자체 양식 특이사항이 특히 중요합니다 — 계산식과 예외 처리까지 구체적으로',
+        placeholder:'예) 실인원은 월 1회 이상 참여자, 연인원은 회기별 참여 합계. 매달 25일까지 취합 마감. 지자체 보고는 군 양식(엑셀) 고정이라 항목 순서를 바꾸면 안 됩니다. 사업 중단·휴강 회기는 0으로 넣고 비고에 사유를 적습니다.',
         rows:5, maxlength:1200 }
     ]
   },
   {
-    id:'sec5', no:'05', short:'현장 제약', kicker:'SECTION 05', title:'현장 제약 조건 & 추가 전달 사항', qfrom:16, qto:17,
+    id:'sec5', no:'05', short:'현장 제약', kicker:'SECTION 05', title:'현장 제약 조건 & 추가 전달 사항', qfrom:19, qto:20,
     guide:'현장 제약을 미리 박아 넣어 <b>3·4회차에 다시 고치지 않도록</b>',
     questions:[
-      { id:'q16', n:16, type:'text',
+      { id:'q19', n:19, type:'text',
         title:'위 내용 외에 강사에게 꼭 알려 주실 내용',
-        hint:'꼭 맞춰야 할 양식, 기존 전산망 제약, 세 모듈이 서로 연결되었으면 하는 흐름 등',
-        placeholder:'예) 결재는 관장님 전자결재로 돌아야 합니다. 실적 사진은 개인정보 때문에 얼굴이 나오면 안 됩니다. 만족도 결과가 실적 대시보드에 자동으로 합쳐지면 좋겠습니다.',
+        hint:'꼭 맞춰야 할 양식, 기존 전산망 제약, 세 모듈이 서로 연결되었으면 하는 흐름 등 — 구체적인 예시(항목명, 수치, 마감일, 예외 규칙)를 포함해 최대한 상세히 적어 주세요',
+        placeholder:'예) 결재는 관장님 전자결재로 돌아야 합니다. 실적 사진은 개인정보 때문에 얼굴이 나오면 안 됩니다. 만족도 결과가 실적 대시보드에 자동으로 합쳐지면 좋겠습니다. 12월 결산 주간에는 입력을 잠그고 싶습니다.',
         rows:5, maxlength:1500 },
-      { id:'q17', n:17, type:'short',
+      { id:'q20', n:20, type:'short',
         title:'성함 또는 닉네임',
         hint:'선택 — 비워 두셔도 됩니다. 구글 시트에만 저장되고 현황 화면에는 표시되지 않습니다',
         placeholder:'예: 김복지 / 사회복지사A',
@@ -738,8 +758,8 @@ function buildQuestion(q){
       updateCount();
     });
     card.appendChild(field);
-    if (q.spec) card.appendChild(el('p','hintline','<em>이 칸이 화면과 보고서를 결정합니다.</em> 숫자·날짜·양식 이름을 그대로 적어 주세요'));
-    if (q.id === 'q17') card.appendChild(el('p','hintline','현황 화면에는 이름 없이 ‘○○부서 응답’으로만 표시됩니다'));
+    if (q.spec) card.appendChild(el('p','hintline','<em>이 칸이 화면과 보고서를 결정합니다.</em> 항목명·수치·마감일·예외 규칙까지, 아는 만큼 최대한 상세히 적어 주세요'));
+    if (q.id === 'q20') card.appendChild(el('p','hintline','현황 화면에는 이름 없이 ‘○○부서 응답’으로만 표시됩니다'));
   } else {
     var oneCol = q.cols === 1 || (q.type === 'single' && q.options.length === 3);
     var opts = el('div','opts' + (oneCol ? ' one' : ''));
@@ -764,8 +784,8 @@ function noteBox(q, card){
   var ti = el('input','t note');
   ti.type = 'text';
   ti.id = 'note-' + q.id;
-  ti.placeholder = q.notePlaceholder || '보기에 없거나 덧붙일 내용이 있으면 여기에 적어 주세요 (선택)';
-  ti.maxLength = 200;
+  ti.placeholder = q.notePlaceholder || '보기에 없거나 추가로 꼭 반영할 현장 조건이 있다면 구체적으로 적어 주세요 (선택)';
+  ti.maxLength = 300;
   ti.autocomplete = 'off';
   ti.addEventListener('input', function(){
     state[q.id + 'etc'] = ti.value;
@@ -1090,26 +1110,29 @@ tabDash.addEventListener('click', function(){ switchTab('dash'); });
 var DASH_PLAN = [
   { kicker:'SECTION 01', title:'기본 정보 & 포털 전체 방향', cards:[
       { k:'q1', t:'소속 · 담당 업무 영역', tag:'1번', kind:'bars', cap:'응답자 기준 인원' },
+      { k:'q2', t:'주로 쓰는 내부 소통·공유 도구', tag:'2번', kind:'chips', cap:'복수 선택 · 인원' },
       { k:'q3', t:'가장 시급한 1순위 기능', tag:'3번', kind:'bars', cap:'1개 선택 · 3회차 우선순위' },
       { k:'q4', t:'로그인·보안 방식', tag:'4번', kind:'bars', cap:'1개 선택' },
       { k:'q5', t:'남은 3회기 수업 비중', tag:'5번', kind:'bars', cap:'1개 선택' },
-      { k:'q2', t:'주로 쓰는 내부 소통·공유 도구', tag:'2번', kind:'chips', cap:'복수 선택 · 인원' }
+      { k:'q6', t:'세 모듈을 묶는 공통 기준', tag:'6번', kind:'bars', cap:'1개 선택 · 통합 설계 기준' },
+      { k:'q7', t:'직원 주 사용 환경', tag:'7번', kind:'bars', cap:'1개 선택 · 화면 밀도' },
+      { k:'q8', t:'수정·관리 권한', tag:'8번', kind:'bars', cap:'1개 선택 · 관리자 화면 범위' }
   ]},
   { kicker:'SECTION 02 · 모듈 ①', title:'프로그램 만족도·욕구조사 통계기', cards:[
-      { k:'q6', t:'가장 큰 불편', tag:'6번', kind:'bars', cap:'복수 선택' },
-      { k:'q8', t:'꼭 들어가야 할 기능', tag:'8번', kind:'bars', cap:'복수 선택' },
-      { k:'q7', t:'응답 받는 방식', tag:'7번', kind:'bars', cap:'1개 선택' }
-    ], texts:[ { k:'q9', t:'설문 문항 수·척도 & 결과보고서 필수 항목', tag:'9번 상세 스펙' } ] },
+      { k:'q9', t:'가장 큰 불편', tag:'9번', kind:'bars', cap:'복수 선택' },
+      { k:'q11', t:'꼭 들어가야 할 기능', tag:'11번', kind:'bars', cap:'복수 선택' },
+      { k:'q10', t:'응답 받는 방식', tag:'10번', kind:'bars', cap:'1개 선택' }
+    ], texts:[ { k:'q12', t:'설문 문항 수·척도 & 결과보고서 필수 항목', tag:'12번 상세 스펙' } ] },
   { kicker:'SECTION 03 · 모듈 ②', title:'공통 행사·일정 & 공간 예약 보드', cards:[
-      { k:'q10', t:'현재 공용 자원 예약 방식', tag:'10번', kind:'bars', cap:'1개 선택' },
-      { k:'q11', t:'보드에 띄우고 싶은 항목', tag:'11번', kind:'chips', cap:'복수 선택 · 인원' }
-    ], texts:[ { k:'q12', t:'관리할 공간·장비 이름과 예약 규칙', tag:'12번 상세 스펙' } ] },
+      { k:'q13', t:'현재 공용 자원 예약 방식', tag:'13번', kind:'bars', cap:'1개 선택' },
+      { k:'q14', t:'보드에 띄우고 싶은 항목', tag:'14번', kind:'chips', cap:'복수 선택 · 인원' }
+    ], texts:[ { k:'q15', t:'관리할 공간·장비 이름과 예약 규칙', tag:'15번 상세 스펙' } ] },
   { kicker:'SECTION 04 · 모듈 ③', title:'사업별 월간 운영 실적 대시보드', cards:[
-      { k:'q13', t:'실적 취합에서 손이 많이 가는 부분', tag:'13번', kind:'bars', cap:'복수 선택' },
-      { k:'q14', t:'매달 입력할 최소 항목', tag:'14번', kind:'chips', cap:'복수 선택 · 인원' }
-    ], texts:[ { k:'q15', t:'부서 고유 지표·계산 기준·마감일', tag:'15번 상세 스펙' } ] },
+      { k:'q16', t:'실적 취합에서 손이 많이 가는 부분', tag:'16번', kind:'bars', cap:'복수 선택' },
+      { k:'q17', t:'매달 입력할 최소 항목', tag:'17번', kind:'chips', cap:'복수 선택 · 인원' }
+    ], texts:[ { k:'q18', t:'부서 고유 지표·계산 기준·마감일', tag:'18번 상세 스펙' } ] },
   { kicker:'SECTION 05', title:'현장 제약 조건 & 추가 전달 사항', texts:[
-      { k:'q16', t:'강사에게 꼭 알려 주실 내용', tag:'16번' }
+      { k:'q19', t:'강사에게 꼭 알려 주실 내용', tag:'19번' }
   ]}
 ];
 
@@ -1391,6 +1414,7 @@ document.getElementById('testApi').addEventListener('click', function(){
    7. 시작
    ============================================================ */
 updateCount();
+document.getElementById('ansTotal').textContent = ALL_Q.length;
 checkPortal();
 if (location.hash === '#status') switchTab('dash');
 flushQueue();
