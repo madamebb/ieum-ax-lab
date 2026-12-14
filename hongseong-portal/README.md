@@ -10,6 +10,7 @@
 | 앱스크립트 웹 앱 | `https://script.google.com/macros/s/AKfycbw45R7PiTt3b9YGLV8WkuviAUCzO8lRGcq2M3agmiW4HMufWUT9IBGgkWTJSTU_l0Zynw/exec` |
 | 응답 시트 | `홍성군_업무수요조사_DB` → **`공용앱_설계설문` 탭** (없으면 스크립트가 자동 생성) |
 | QR (수업용) | `documents/hongseong-portal-qr.png` (800×800, 위 페이지로 연결) |
+| 준비 페이지 | <https://ieum-ax-lab.vercel.app/hongseong-portal/copy> — `Code.gs` 전체(701줄) 원클릭 복사 |
 | 설계 코드 | `hongseong/apps-script-Code.gs` (1회차 로직 + portal 함수) |
 
 ## 구성
@@ -53,6 +54,11 @@
 - 1회차 `응답_DB` 탭과 그 집계(`summary`/`csv`)는 손대지 않습니다.
 
 ## 수업 전 준비 (중요)
+
+시트 작업은 <https://ieum-ax-lab.vercel.app/hongseong-portal/copy> 에서 합니다. 위 버튼을 누르면
+`hongseong/apps-script-Code.gs` 전체가 클립보드에 담기고, 시트 → 확장 프로그램 → Apps Script →
+Code.gs 전체 선택 후 붙여넣고 저장 → 배포 관리에서 새 버전으로 배포하면 끝입니다.
+코드를 고치면 이 페이지도 함께 다시 만들어야 합니다(같은 코드를 그대로 담고 있습니다).
 
 이 페이지는 **응답 전에 저장소 버전을 먼저 확인**합니다. 웹 앱이 아직 새 버전이면
 상단에 "응답 저장소가 아직 새 버전이 아닙니다" 배너를 띄우고 **보내기 버튼을 잠급니다**

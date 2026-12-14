@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2F2A5B">
+<title>Code.gs 전체 복사 · 홍성군 업무수요조사</title>
+<meta name="description" content="홍성군노인종합복지관 업무 수요조사 Apps Script 코드 전체를 한 번에 복사해 구글 시트 Code.gs에 붙여넣는 페이지입니다.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600&display=swap">
+<style>
+:root{
+  --ivory:#FAF7F1;
+  --paper:#FFFFFF;
+  --line:#E7E0D4;
+  --line-soft:#F0EAE0;
+  --ink:#241F33;
+  --ink-2:#4A4459;
+  --ink-3:#7C7688;
+  --purple:#2F2A5B;
+  --purple-2:#3B3470;
+  --indigo:#4F46E5;
+  --indigo-soft:#EEEDFD;
+  --gold:#A8894F;
+  --code-bg:#1E1B33;
+  --radius:18px;
+  --shadow:0 1px 2px rgba(47,42,91,.04), 0 8px 24px -16px rgba(47,42,91,.28);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--ivory);color:var(--ink);
+  font-family:Pretendard,"Pretendard Variable","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  font-size:16px;line-height:1.6;letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word;
+}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px 56px}
+
+/* header */
+.top{
+  background:radial-gradient(120% 90% at 8% 0%, #38326B 0%, #2F2A5B 42%, #272247 100%);
+  color:#fff;padding:34px 0 28px;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;
+  color:#CFC9F2;font-weight:600;margin:0 0 14px;
+}
+.eyebrow::before{content:"";width:22px;height:1px;background:#8B82D8;display:inline-block}
+h1{
+  font-family:"Noto Serif KR",Pretendard,serif;font-weight:600;
+  font-size:clamp(23px,5.8vw,32px);line-height:1.36;margin:0 0 10px;letter-spacing:-.02em;
+}
+.top .sub{margin:0;color:#C9C4E4;font-size:14.5px}
+.top .sub b{color:#fff;font-weight:700}
+
+/* big actions */
+.actions{display:grid;gap:10px;margin:22px 0 0}
+.btn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  width:100%;min-height:64px;padding:14px 18px;
+  border-radius:16px;border:1px solid transparent;
+  font:inherit;font-weight:700;font-size:18px;letter-spacing:-.01em;
+  text-align:center;text-decoration:none;cursor:pointer;
+  transition:transform .08s, box-shadow .15s, background .15s;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{
+  background:var(--purple);color:#fff;border-color:var(--purple);
+  box-shadow:0 10px 24px -14px rgba(47,42,91,.95);
+}
+.btn-primary:hover{background:var(--purple-2)}
+.btn-primary.is-done{background:#1F7A4D;border-color:#1F7A4D;box-shadow:0 10px 24px -14px rgba(31,122,77,.95)}
+.btn-primary.is-done .btn-meta{color:#D8F0E2}
+.btn-meta{display:block;font-size:13px;font-weight:500;color:#C6C0E6;letter-spacing:0}
+.btn-ghost{
+  background:#fff;color:var(--purple);border-color:var(--line);
+  font-size:16.5px;min-height:56px;flex-direction:row;gap:8px;
+  box-shadow:var(--shadow);
+}
+.btn-ghost:hover{border-color:#CFC7B6}
+.btn-ghost .arrow{font-size:15px;color:var(--ink-3)}
+
+.status{
+  margin:10px 0 0;min-height:22px;font-size:14px;color:var(--ink-3);
+  text-align:center;font-weight:500;
+}
+.status.ok{color:#1F7A4D;font-weight:600}
+.status.warn{color:#9A5B00;font-weight:600}
+
+/* steps */
+.card{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+.steps{margin:26px 0 0;padding:22px 20px 8px}
+.steps h2{
+  margin:0 0 4px;font-family:"Noto Serif KR",Pretendard,serif;font-weight:600;
+  font-size:19px;letter-spacing:-.02em;
+}
+.steps .hint{margin:0 0 16px;font-size:13.5px;color:var(--ink-3)}
+.steps ol{list-style:none;margin:0;padding:0}
+.steps li{
+  display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;
+  padding:15px 0;border-top:1px solid var(--line-soft);
+}
+.steps li .num{
+  width:34px;height:34px;border-radius:11px;background:var(--indigo-soft);
+  color:var(--indigo);font-weight:800;font-size:16px;
+  display:flex;align-items:center;justify-content:center;
+}
+.steps li strong{display:block;font-size:17px;font-weight:700;line-height:1.45;letter-spacing:-.02em}
+.steps li span{display:block;margin-top:4px;font-size:14.5px;color:var(--ink-2);line-height:1.6}
+.steps kbd{
+  font-family:inherit;font-size:13.5px;font-weight:600;color:var(--purple);
+  background:#F4F1FB;border:1px solid #E2DCF5;border-radius:6px;padding:1px 6px;
+}
+
+/* code */
+.code-card{margin:18px 0 0;overflow:hidden}
+.code-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:14px 16px;border-bottom:1px solid var(--line-soft);background:#FFFDF9;
+}
+.code-head h2{margin:0;font-size:15px;font-weight:700;letter-spacing:-.01em}
+.code-head h2 em{font-style:normal;color:var(--ink-3);font-weight:600;font-size:13.5px;margin-left:6px}
+.mini-copy{
+  appearance:none;border:1px solid var(--line);background:#fff;color:var(--purple);
+  font:inherit;font-size:13.5px;font-weight:700;padding:8px 12px;border-radius:10px;cursor:pointer;
+  white-space:nowrap;
+}
+.mini-copy:hover{border-color:#CFC7B6}
+.mini-copy.is-done{color:#1F7A4D;border-color:#BEE0CD;background:#F3FBF6}
+pre#code{
+  margin:0;padding:16px 16px 22px;max-height:62vh;overflow:auto;
+  background:var(--code-bg);color:#E8E5F5;
+  font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:12.5px;line-height:1.62;letter-spacing:0;
+  tab-size:2;-webkit-overflow-scrolling:touch;white-space:pre;
+}
+pre#code code{font:inherit;color:inherit;background:none;padding:0}
+pre#code:focus{outline:2px solid #8B7BF0;outline-offset:-2px}
+
+.foot{margin:22px 0 0;font-size:13px;color:var(--ink-3);line-height:1.7}
+.foot b{color:var(--ink-2);font-weight:600}
+
+@media (min-width:640px){
+  .actions{grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+  .btn{min-height:72px;font-size:19px}
+  .btn-ghost{flex-direction:column;font-size:17px}
+  .steps{padding:26px 24px 10px}
+  pre#code{font-size:13px;padding:18px 20px 26px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">홍성군노인종합복지관 · 2회차 준비</p>
+    <h1>Code.gs 전체 복사해서<br>시트에 붙여넣기</h1>
+    <p class="sub">아래 버튼 한 번이면 <b>Code.gs 701줄 전체</b>가 클립보드에 담깁니다.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="actions" aria-label="주요 동작">
+    <button id="copyMain" class="btn btn-primary" type="button">
+      <span class="btn-label">코드 전체 복사하기</span>
+      <span class="btn-meta">701줄 전체 · 한 번 누르면 끝</span>
+    </button>
+    <a class="btn btn-ghost" href="https://docs.google.com/spreadsheets/d/1DWT2ME6R5Z5kvvr3XAhBvW8dyxPulZYmiIVVmLj7Rjw/edit" target="_blank" rel="noopener">
+      구글 시트 바로 열기 <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+  </section>
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+
+  <section class="card steps" aria-labelledby="stepsTitle">
+    <h2 id="stepsTitle">3단계</h2>
+    <p class="hint">시트를 연 뒤 2분이면 끝납니다.</p>
+    <ol>
+      <li>
+        <span class="num" aria-hidden="true">1</span>
+        <div>
+          <strong>위의 「코드 전체 복사하기」를 누릅니다.</strong>
+          <span>버튼이 <b>“복사 완료! 이제 Apps Script에 붙여넣으세요”</b>로 바뀌면 복사된 것입니다.</span>
+        </div>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">2</span>
+        <div>
+          <strong>시트 열기 → 확장 프로그램 → Apps Script</strong>
+          <span>Code.gs의 기존 내용을 모두 선택(<kbd>Ctrl</kbd>+<kbd>A</kbd>)해 지우고 붙여넣은 뒤 저장(<kbd>Ctrl</kbd>+<kbd>S</kbd>)합니다.</span>
+        </div>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">3</span>
+        <div>
+          <strong>배포 → 배포 관리 → 수정(연필) → 버전 “새 버전” → 배포</strong>
+          <span>웹 앱 주소(…/exec)는 그대로입니다. 배포 후 페이지를 새로고침해 확인하세요.</span>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="card code-card" aria-labelledby="codeTitle">
+    <div class="code-head">
+      <h2 id="codeTitle">Code.gs <em>701줄</em></h2>
+      <button id="copyMini" class="mini-copy" type="button">전체 복사</button>
+    </div>
+    <pre id="code" tabindex="0" aria-label="Code.gs 전체 코드"><code>/**
+ * ============================================================
+ *  홍성군노인종합복지관 · 업무 수요조사 DB (Google Apps Script)
+ * ------------------------------------------------------------
+ *  하는 일
+ *   1) /hongseong 페이지에서 보낸 응답 JSON을 구글 시트
+ *      '홍성군_업무수요조사_DB' 의 '응답_DB' 탭에 1행씩 누적
+ *   2) doGet ?action=summary  → 실시간 현황용 집계 JSON
+ *      (성함·닉네임은 절대 포함하지 않습니다)
+ *   3) doGet ?action=csv      → 강사용 CSV 내려받기
+ *      (역시 성함·닉네임 제외)
+ *
+ *  설치 (지수님이 구글 화면에서 1회, 약 2분)
+ *   ① 시트 열기 → 확장 프로그램 → Apps Script
+ *   ② 이 파일 내용 전체를 Code.gs 에 붙여넣고 저장(Ctrl+S)
+ *   ③ 배포 → 새 배포 → 유형 '웹 앱'
+ *        - 설명: 홍성군 업무수요조사
+ *        - 다음 사용자로 실행: 나
+ *        - 액세스 권한: 모든 사용자
+ *      → 배포 → 권한 허용(계정 선택 → 고급 → 이동 → 허용)
+ *   ④ 나온 웹 앱 주소(…/exec)를 페이지 아래 '강사용 설정'에 붙여넣기
+ *      (또는 주소 끝에 ?api=웹앱주소 를 붙여 열기 — 재배포 불필요)
+ *   4) 2회차 '기관 공용 포털 설계 질문지'(20문항)를 같은 스프레드시트의
+ *      '공용앱_설계설문' 탭에 1행씩 누적 (1회차 응답·로직은 그대로)
+ *        - doPost : payload.formType === 'portal'  →  savePortal_
+ *        - doGet ?action=portal_summary → 설계 응답 집계 JSON (20번 제외)
+ *          · 보기에 없는 값('기타: …')은 '기타'로 세고, 적힌 문구는 etcText 로 돌려줍니다.
+ *        - doGet ?action=portal_csv     → 설계 응답 CSV (20번 제외)
+ *
+ *  이미 배포된 웹 앱에 이 기능을 더할 때
+ *   - 아래 ②~③ 대로 붙여넣고 저장한 뒤
+ *   - **배포 → 배포 관리 → 수정(연필) → 버전: 새 버전 → 배포**
+ *   - 주소는 그대로이고, 1회차 /hongseong 페이지도 그대로 동작합니다.
+ *
+ *  참고
+ *   - 코드를 고치면 배포 → 배포 관리 → 수정 → 새 버전 으로 다시 배포합니다.
+ *   - 브라우저는 CORS preflight를 피하려고 Content-Type: text/plain 으로 POST합니다.
+ * ============================================================
+ */
+
+/** 응답 시트 ID — '홍성군_업무수요조사_DB' */
+var SPREADSHEET_ID = '1DWT2ME6R5Z5kvvr3XAhBvW8dyxPulZYmiIVVmLj7Rjw';
+
+/** 응답 탭 이름 */
+var SHEET_NAME = '응답_DB';
+
+/** 시간대 */
+var TIMEZONE = 'Asia/Seoul';
+
+/** 시트 헤더 (1~10번 문항 + 응답ID) */
+var HEADERS = [
+  '제출시각',
+  '1.담당업무영역',
+  '2.업무도구',
+  '3.반복업무',
+  '4.번거로운이유',
+  '5.개인정보수준',
+  '6.희망앱방향',
+  '7.결과형태',
+  '8.우선해결업무',
+  '9.AI경험',
+  '9-1.수업에바라는점',
+  '10.성함_닉네임',
+  '응답ID'
+];
+
+/** 문항별 선택지 — 이 순서대로 집계합니다. 목록에 없는 값은 '기타'로 묶습니다. */
+var OPTIONS = {
+  q1: ['사례관리·상담', '프로그램 기획·운영', '행정·회계·홍보', '재가·돌봄·경로식당'],
+  q2: ['한글(HWP)', '엑셀', '구글 문서·시트', '카카오톡·문자', '종이 서류', '복지관 전용 전산망'],
+  q3: ['일지·보고서·공문 초안 작성', '출석부·명단·일정 관리', '대상자 안내·안부 문자·상담 기록',
+       '홍보 포스터·안내문 제작', '설문·통계·자료 취합'],
+  q4: ['매번 복사·붙여넣기 반복', '문구·양식 고민', '여러 사람 자료 취합', '수식·통계 계산'],
+  q5: ['어르신 성함·연락처 등 민감정보 포함', '내부 일정·통계 등 비식별 위주', '구분이 어려움'],
+  q6: ['복지관 직원들이 함께 쓰는 공용 업무 앱', '내 업무 시간을 줄여주는 개인 맞춤형 앱', '둘 다 관심 있음', '수업 중 추천받고 싶음'],
+  q7: ['버튼 눌러 문구·보고서 복사', '엑셀·PDF 파일 내려받기', '화면에서 바로 체크·조회', '문자·카카오톡 공유용 링크'],
+  q9: ['거의 처음 써 봄', '챗GPT 등을 가끔 검색·질문 용도로 사용', '문서·업무에 자주 활용 중']
+};
+
+/** 필수 문항 */
+var REQUIRED = ['q1', 'q3', 'q6'];
+
+
+/* ============================================================
+ *  2회차 — 기관 공용 포털 실무 설계 질문지 (같은 스프레드시트, 다른 탭)
+ *  · 응답_DB(1회차)는 건드리지 않습니다.
+ * ============================================================ */
+
+/** 설계 설문 탭 이름 */
+var PORTAL_SHEET_NAME = '공용앱_설계설문';
+
+/** 문항 키 (시트 열 순서 = 이 순서, 앞에 제출시각, 뒤에 응답ID) */
+var PORTAL_KEYS = ['q1','q2','q3','q4','q5','q6','q7','q8',
+                   'q9','q10','q11','q12','q13','q14','q15','q16','q17','q18','q19','q20'];
+
+/** 시트 헤더 (제출시각 + 1~20번 + 응답ID = 22열) */
+var PORTAL_HEADERS = [
+  '제출시각',
+  '1.소속·담당업무',
+  '2.소통·공유도구',
+  '3.최우선기능',
+  '4.로그인·보안',
+  '5.수업비중',
+  '6.통합기준',
+  '7.주사용환경',
+  '8.수정관리권한',
+  '9.만족도_불편',
+  '10.응답방식',
+  '11.필수기능',
+  '12.상세스펙_만족도',
+  '13.예약방식',
+  '14.보드항목',
+  '15.상세스펙_공간규칙',
+  '16.실적취합_어려움',
+  '17.월간입력항목',
+  '18.상세스펙_실적지표',
+  '19.추가전달사항',
+  '20.성함_닉네임',
+  '응답ID'
+];
+
+/** 복수·단일 선택 문항의 선택지 — 이 순서대로 집계합니다. */
+var PORTAL_OPTIONS = {
+  q1: ['프로그램 기획·운영', '사례관리·상담', '재가·돌봄·경로식당', '행정·회계·홍보', '노인일자리·사회참여', '응급안전·시설관리'],
+  q2: ['카카오톡·문자', '복지관 전용 전산망(ERP)', '구글 드라이브·시트', '한글(HWP)·엑셀 파일 공유', '종이 대장·게시판'],
+  q3: ['① 프로그램 만족도·욕구조사 자동 통계기', '② 복지관 공통 행사·일정 &amp; 공간 예약 보드', '③ 사업별 월간 운영 실적 취합 대시보드', '④ 세 가지 모두 시급함(통합 필수)'],
+  q4: ['기관 공통 PIN(4자리)만 입력하고 직원 보드 쓰기', '부서·개인별 계정으로 로그인해 수정 이력 남기기', '하이브리드(어르신 설문은 로그인 없이 링크로, 직원 보드만 PIN 잠금)'],
+  q5: ['내 업무용 개인 앱(70%) + 공용 앱 이해·테스트(30%)', '개인 앱(50%) + 공용 앱 제작(50%)', '공용 앱 완성 집중(70%) + 개인 앱 체험(30%)'],
+  q6: ['복지관 공식 사업명·담당자 마스터 목록을 두고 선택하면 3개 탭이 자동 연결', '부서(팀) 단위로만 묶이고 세부 사업명은 각자 입력', '각자 독립적으로 쓰되 한 화면(메뉴)에만 모아두면 됨'],
+  q7: ['사무실 PC 위주 (넓은 표·엑셀 복사·한글 작업 중 활용)', '현장·외근 중 스마트폰 위주 (큰 버튼·사진 바로 올리기)', 'PC와 스마트폰 반반'],
+  q8: ['모든 직원이 자유롭게 등록·수정·삭제', '등록은 전 직원, 수정·삭제는 작성자(또는 담당팀)만', '총괄 관리자(운영지원·기획팀 등)만 마스터 항목 관리'],
+  q9: ['종이 설문지 걷어 엑셀 수기 입력(코딩)', '어르신이 작은 글씨·문항을 어려워하심', '사업마다 문항을 매번 새로 만들고 수정함', '평균·백분율 계산 및 한글 결과보고서 문구 작성'],
+  q10: ['어르신이 스마트폰으로 직접 터치', '직원이 종이로 받은 뒤 대리 입력', '둘 다 상황에 따라 병행'],
+  q11: ['어르신용 큰 글씨·5점 이모지/별점 화면', 'QR코드·카톡 공유 링크 즉시 생성', '직원용 빠른 대리 입력 모드', '결과보고서용 표·그래프·요약 문구 복사', '엑셀 내려받기'],
+  q13: ['복지관 내부 전산망·그룹웨어에 이미 있음', '공용 엑셀·한글 파일이나 화이트보드·종이 대장에 적음', '담당자끼리 카톡·구두로 확인해 종종 겹침이 생김'],
+  q14: ['강당·프로그램실·정보화실 등 강의실 예약', '기관 공식 행사·외부 방문·회의 일정', '공용 차량·장비(노트북·빔프로젝터) 대여 현황', '기존 전산망 대체는 어렵고 ‘오늘·이번 주 현황 뷰어’만 필요'],
+  q16: ['부서마다 보고 양식(엑셀/한글)이 달라 합치기 어려움', '실인원·연인원·진행 횟수·예산 합산 오류 확인', '기한 내 미제출 부서 확인 및 독촉', '관장님·지자체 보고용 한 장 요약표 작성'],
+  q17: ['사업명·담당자·진행 일시(횟수)', '참여 인원(실인원·연인원 구분)', '예산 집행액·잔액', '주요 활동 한 줄 요약 및 현장 사진', '비고·특이사항']
+};
+
+/** 선택형(막대·칩) 문항 키 */
+var PORTAL_CHOICE_KEYS = ['q1','q2','q3','q4','q5','q6','q7','q8','q9','q10','q11','q13','q14','q16','q17'];
+
+/** 서술형(상세 스펙) 문항 키 */
+var PORTAL_TEXT_KEYS = ['q12','q15','q18','q19'];
+
+/** 복수 선택값을 한 셀에 합칠 때 쓰는 구분자 (선택지에 쉼표가 있어도 안전) */
+var PORTAL_SEP = ' | ';
+
+
+/* ============================================================
+ *  GET — 실시간 현황 / CSV / 상태 확인
+ * ============================================================ */
+function doGet(e) {
+  var action = (e &amp;&amp; e.parameter &amp;&amp; e.parameter.action) || 'ping';
+  try {
+    if (action === 'summary') return jsonOut(buildSummary_());
+    if (action === 'csv') return csvOut(buildCsv_());
+    if (action === 'portal_summary') return jsonOut(buildPortalSummary_());
+    if (action === 'portal_csv') return csvOut(buildPortalCsv_());
+    return jsonOut({
+      ok: true,
+      service: '홍성군 업무 수요조사 API',
+      message: '정상 동작 중입니다. (제출은 POST, 현황은 ?action=summary)',
+      total: countRows_()
+    });
+  } catch (err) {
+    return jsonOut({ ok: false, error: String(err) });
+  }
+}
+
+
+/* ============================================================
+ *  POST — 응답 1건 저장
+ * ============================================================ */
+function doPost(e) {
+  var lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(20000);
+
+    var data = readPayload(e);
+
+    /* 2회차 설계 질문지 — 다른 탭에 저장하고 여기서 끝냅니다. */
+    if (data &amp;&amp; data.formType === 'portal') {
+      return savePortal_(data);
+    }
+
+    if (data.action &amp;&amp; data.action !== 'submit') {
+      return jsonOut({ ok: false, error: '지원하지 않는 action 입니다.' });
+    }
+
+    var a = data.answers || data;
+    var id = clean(data.id || a.id).substring(0, 60);
+
+    // 필수 문항 확인
+    var missing = [];
+    for (var i = 0; i &lt; REQUIRED.length; i++) {
+      var k = REQUIRED[i];
+      var v = a[k];
+      if (!v || (v instanceof Array &amp;&amp; v.length === 0) || String(v).trim() === '') {
+        missing.push(k);
+      }
+    }
+    if (missing.length) {
+      return jsonOut({ ok: false, error: '필수 항목 누락: ' + missing.join(', ') });
+    }
+
+    var sheet = getSheet_();
+
+    // 같은 응답ID가 이미 있으면 저장하지 않고 성공으로 돌려줍니다(두 번 누름 방지)
+    if (id &amp;&amp; hasId_(sheet, id)) {
+      return jsonOut({ ok: true, duplicate: true, receivedAt: nowText_() });
+    }
+
+    var row = [
+      nowText_(),
+      join_(a.q1),
+      join_(a.q2),
+      join_(a.q3),
+      join_(a.q4),
+      join_(a.q5),
+      join_(a.q6),
+      join_(a.q7),
+      clean(a.q8).substring(0, 1000),
+      join_(a.q9),
+      clean(a.q9note).substring(0, 1000),
+      clean(a.q10).substring(0, 60),
+      id
+    ];
+    sheet.appendRow(row);
+
+    return jsonOut({ ok: true, receivedAt: row[0], total: countRows_() });
+
+  } catch (err) {
+    return jsonOut({ ok: false, error: String(err) });
+  } finally {
+    try { lock.releaseLock(); } catch (ignore) {}
+  }
+}
+
+
+/* ============================================================
+ *  집계 (성함·닉네임 제외)
+ * ============================================================ */
+function buildSummary_() {
+  var sheet = getSheet_();
+  var last = sheet.getLastRow();
+  var rows = last &gt; 1 ? sheet.getRange(2, 1, last - 1, HEADERS.length).getValues() : [];
+
+  var out = {
+    ok: true,
+    total: 0,
+    updatedAt: nowText_(),
+    q1: [], q2: [], q3: [], q4: [], q5: [], q6: [], q7: [], q9: [],
+    ideas: [],
+    etc: { q1: [], q2: [], q3: [], q4: [], q5: [], q6: [], q7: [], q9: [] }
+  };
+
+  var buckets = {};
+  ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q9'].forEach(function (key) {
+    var b = {};
+    OPTIONS[key].forEach(function (opt) { b[opt] = 0; });
+    b['기타'] = 0;
+    buckets[key] = b;
+  });
+
+  rows.forEach(function (row) {
+    if (!row[0] &amp;&amp; !row[1]) return;
+    out.total++;
+
+    ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q9'].forEach(function (key) {
+      var colIndex = columnIndex_(key);
+      var cell = String(row[colIndex] || '').trim();
+      if (!cell) return;
+      var parts = cell.split(/\s*[,;]\s*/).filter(function (s) { return s; });
+      var hasEtc = false;
+      parts.forEach(function (p) {
+        var base = p.replace(/^기타\s*[:：]?\s*/, '').trim();
+        if (OPTIONS[key].indexOf(base) &gt;= 0) {
+          buckets[key][base]++;
+        } else {
+          hasEtc = true;
+          if (out.etc[key].length &lt; 200) out.etc[key].push(base);
+        }
+      });
+      if (hasEtc) buckets[key]['기타']++;
+    });
+
+    var idea = cellText_(row[columnIndex_('q8')]).trim();
+    if (idea) out.ideas.push({ text: idea.substring(0, 400), at: cellText_(row[0]).substring(11, 16) });
+  });
+
+  ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q9'].forEach(function (key) {
+    var list = [];
+    OPTIONS[key].forEach(function (opt) {
+      if (buckets[key][opt] &gt; 0) list.push({ label: opt, count: buckets[key][opt] });
+    });
+    if (buckets[key]['기타'] &gt; 0) list.push({ label: '기타', count: buckets[key]['기타'] });
+    out[key] = list;
+  });
+
+  out.ideas = out.ideas.reverse().slice(0, 80);  // 최신 순
+  return out;
+}
+
+
+/* ============================================================
+ *  CSV (성함·닉네임 제외)
+ * ============================================================ */
+function buildCsv_() {
+  var sheet = getSheet_();
+  var last = sheet.getLastRow();
+  var rows = last &gt; 1 ? sheet.getRange(2, 1, last - 1, HEADERS.length).getValues() : [];
+
+  var hide = [columnIndex_('q10'), HEADERS.length - 1]; // 성함, 응답ID
+  var head = HEADERS.filter(function (_, i) { return hide.indexOf(i) &lt; 0; });
+
+  var lines = [head.map(csvCell_).join(',')];
+  rows.forEach(function (row) {
+    if (!row[0] &amp;&amp; !row[1]) return;
+    var cells = row.filter(function (_, i) { return hide.indexOf(i) &lt; 0; });
+    lines.push(cells.map(function(v){ return csvCell_(cellText_(v)); }).join(','));
+  });
+  return lines.join('\r\n');
+}
+
+
+/* ============================================================
+ *  내부 도우미
+ * ============================================================ */
+
+/** 시트를 찾고, 비어 있으면 헤더를 채워 돌려줍니다. */
+function getSheet_() {
+  var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  var sheet = ss.getSheetByName(SHEET_NAME) || ss.getSheets()[0];
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(HEADERS);
+    formatHeader_(sheet);
+  }
+  return sheet;
+}
+
+/** 시트를 처음 만들 때 한 번 실행해도 됩니다. */
+function setup() {
+  var sheet = getSheet_();
+  if (sheet.getLastRow() === 0) sheet.appendRow(HEADERS);
+  formatHeader_(sheet);
+  return '준비 완료 — ' + SPREADSHEET_ID;
+}
+
+function formatHeader_(sheet) {
+  sheet.getRange(1, 1, 1, HEADERS.length)
+    .setFontWeight('bold')
+    .setBackground('#EDE9FE')
+    .setFontColor('#2F2A5B');
+  sheet.setFrozenRows(1);
+  sheet.setColumnWidth(1, 150);
+  sheet.setColumnWidth(columnIndex_('q8') + 1, 320);
+  sheet.setColumnWidth(columnIndex_('q10') + 1, 120);
+}
+
+/** 문항 키 → 시트 열 인덱스(0부터) */
+function columnIndex_(key) {
+  var map = { q1: 1, q2: 2, q3: 3, q4: 4, q5: 5, q6: 6, q7: 7, q8: 8, q9: 9, q9note: 10, q10: 11, id: 12 };
+  return map[key];
+}
+
+function countRows_() {
+  var sheet = getSheet_();
+  var last = sheet.getLastRow();
+  if (last &lt;= 1) return 0;
+  var values = sheet.getRange(2, 1, last - 1, 1).getValues();
+  var n = 0;
+  values.forEach(function (r) { if (String(r[0] || '').trim()) n++; });
+  return n;
+}
+
+function hasId_(sheet, id) {
+  var last = sheet.getLastRow();
+  if (last &lt;= 1) return false;
+  var col = columnIndex_('id') + 1;
+  var values = sheet.getRange(2, col, last - 1, 1).getValues();
+  for (var i = 0; i &lt; values.length; i++) {
+    if (String(values[i][0]).trim() === id) return true;
+  }
+  return false;
+}
+
+/** 요청 본문을 객체로 (text/plain JSON 우선, 실패 시 폼 파라미터) */
+function readPayload(e) {
+  if (e &amp;&amp; e.postData &amp;&amp; e.postData.contents) {
+    var raw = String(e.postData.contents).trim();
+    if (raw) {
+      try { return JSON.parse(raw); } catch (ignore) {}
+    }
+  }
+  if (e &amp;&amp; e.parameter) return e.parameter;
+  return {};
+}
+
+function join_(v) {
+  if (v === null || v === undefined) return '';
+  if (v instanceof Array) {
+    var parts = [];
+    v.forEach(function (x) {
+      var s = clean(x).substring(0, 300);
+      if (s) parts.push(s);
+    });
+    return parts.join(', ').substring(0, 1500);
+  }
+  return clean(v).substring(0, 1500);
+}
+
+function clean(v) {
+  if (v === null || v === undefined) return '';
+  return String(v).replace(/^\s+/, '').replace(/\s+$/, '');
+}
+
+/** 시트 셀 값을 글자로 (날짜 셀은 'yyyy-MM-dd HH:mm:ss' 로) */
+function cellText_(v) {
+  if (v === null || v === undefined) return '';
+  if (Object.prototype.toString.call(v) === '[object Date]') {
+    return Utilities.formatDate(v, TIMEZONE, 'yyyy-MM-dd HH:mm:ss');
+  }
+  return String(v);
+}
+
+function nowText_() {
+  return Utilities.formatDate(new Date(), TIMEZONE, 'yyyy-MM-dd HH:mm:ss');
+}
+
+function csvCell_(v) {
+  var s = String(v === null || v === undefined ? '' : v).replace(/\r?\n/g, ' ');
+  if (/[",]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+
+function jsonOut(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function csvOut(text) {
+  return ContentService.createTextOutput('\uFEFF' + text)
+    .setMimeType(ContentService.MimeType.CSV);
+}
+
+
+/* ============================================================
+ *  2회차 설계 질문지 — 저장·집계·CSV
+ *  (여기서부터는 1회차 응답_DB와 완전히 별개로 동작합니다)
+ * ============================================================ */
+
+/** 문항 키 → 설계 설문 시트 열 인덱스(0부터). 0열은 제출시각. */
+function portalCol_(key) {
+  var i = PORTAL_KEYS.indexOf(key);
+  return i &lt; 0 ? -1 : i + 1;
+}
+
+/**
+ * 셀 하나를 { opts:[보기], note:'직접 입력문', hasEtc:bool } 로 나눕니다.
+ * 저장 형태: '사례관리·상담 | 기타: 운영지원팀'
+ * 직접 입력문에 ' | '가 들어 있어도 잘리지 않도록, '기타:' 뒤는 통째로 note 로 봅니다.
+ */
+function portalParseCell_(cell) {
+  var s = cellText_(cell);
+  var out = { opts: [], note: '', hasEtc: false };
+  var head = s;
+  var m = s.match(/기타\s*[:：]\s*/);
+  if (m) {
+    out.hasEtc = true;
+    head = s.slice(0, m.index);
+    out.note = s.slice(m.index + m[0].length).trim();
+  }
+  head.split(PORTAL_SEP).forEach(function (p) {
+    var v = p.trim();
+    if (v) out.opts.push(v);
+  });
+  return out;
+}
+
+/** 응답자 부서 — 1번 답의 앞 보기, 없으면 직접 입력한 부서명 */
+function portalDept_(cell) {
+  var parsed = portalParseCell_(cell);
+  for (var i = 0; i &lt; parsed.opts.length; i++) {
+    var v = parsed.opts[i].replace(/^기타\s*[:：]?\s*/, '').trim();
+    if (v) return v;
+  }
+  return parsed.note;
+}
+
+/** 설계 설문 탭을 찾고, 없으면 만들고 헤더를 채웁니다. */
+function getPortalSheet_() {
+  var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  var sheet = ss.getSheetByName(PORTAL_SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(PORTAL_SHEET_NAME);
+  }
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(PORTAL_HEADERS);
+    formatPortalHeader_(sheet);
+  }
+  return sheet;
+}
+
+/** 시트를 미리 준비해 두고 싶을 때 에디터에서 한 번 실행해도 됩니다. */
+function setupPortal() {
+  var sheet = getPortalSheet_();
+  formatPortalHeader_(sheet);
+  return '설계 설문 탭 준비 완료 — ' + PORTAL_SHEET_NAME;
+}
+
+function formatPortalHeader_(sheet) {
+  sheet.getRange(1, 1, 1, PORTAL_HEADERS.length)
+    .setFontWeight('bold')
+    .setBackground('#EDE9FE')
+    .setFontColor('#2F2A5B');
+  sheet.setFrozenRows(1);
+  sheet.setColumnWidth(1, 150);
+  [12, 15, 18, 19].forEach(function (qno) {
+    sheet.setColumnWidth(portalCol_('q' + qno) + 1, 320);
+  });
+  sheet.setColumnWidth(portalCol_('q20') + 1, 120);
+}
+
+/** 문항 하나를 시트 셀 값으로 (복수 선택은 ' | '로 연결) */
+function portalCell_(key, value) {
+  if (key === 'q20') return clean(value).substring(0, 60);
+  if (PORTAL_TEXT_KEYS.indexOf(key) &gt;= 0) return clean(value).substring(0, 2000);
+  if (value instanceof Array) {
+    var parts = [];
+    value.forEach(function (x) {
+      var s = clean(x).substring(0, 300);
+      if (s) parts.push(s);
+    });
+    return parts.join(PORTAL_SEP).substring(0, 2000);
+  }
+  return clean(value).substring(0, 2000);
+}
+
+/** POST — 설계 응답 1건 저장 (doPost 안에서 호출) */
+function savePortal_(data) {
+  var a = data.answers || {};
+  var id = clean(data.id).substring(0, 60);
+
+  var sheet = getPortalSheet_();
+
+  /* 같은 응답ID가 이미 있으면 저장하지 않고 성공으로 돌려줍니다(두 번 누름 방지) */
+  if (id &amp;&amp; hasPortalId_(sheet, id)) {
+    return jsonOut({ ok: true, form: 'portal', duplicate: true, receivedAt: nowText_() });
+  }
+
+  var row = [nowText_()];
+  PORTAL_KEYS.forEach(function (k) {
+    row.push(portalCell_(k, a[k]));
+  });
+  row.push(id);
+
+  sheet.appendRow(row);
+
+  return jsonOut({ ok: true, form: 'portal', receivedAt: row[0], total: countPortalRows_() });
+}
+
+/** ?action=portal_summary — 선택형 집계 + 서술형 답변 (20번 성함·닉네임 제외) */
+function buildPortalSummary_() {
+  var sheet = getPortalSheet_();
+  var last = sheet.getLastRow();
+  var rows = last &gt; 1
+    ? sheet.getRange(2, 1, last - 1, PORTAL_HEADERS.length).getValues()
+    : [];
+
+  var out = {
+    ok: true,
+    form: 'portal',
+    total: 0,
+    updatedAt: nowText_(),
+    choice: {},
+    texts: {},
+    etcText: {}
+  };
+
+  var buckets = {};
+  PORTAL_CHOICE_KEYS.forEach(function (k) {
+    var b = {};
+    PORTAL_OPTIONS[k].forEach(function (opt) { b[opt] = 0; });
+    b['기타'] = 0;
+    buckets[k] = b;
+    out.choice[k] = [];
+    out.etcText[k] = [];
+  });
+  PORTAL_TEXT_KEYS.forEach(function (k) { out.texts[k] = []; });
+
+  rows.forEach(function (row) {
+    if (!row[0] &amp;&amp; !row[1]) return;
+    out.total++;
+
+    var at = cellText_(row[0]).substring(11, 16);
+    var dept = portalDept_(row[portalCol_('q1')]).trim();
+
+    PORTAL_CHOICE_KEYS.forEach(function (k) {
+      var cell = cellText_(row[portalCol_(k)]).trim();
+      if (!cell) return;
+
+      var parsed = portalParseCell_(cell);
+      var extra = [];
+
+      parsed.opts.forEach(function (p) {
+        var base = p.replace(/^기타\s*[:：]?\s*/, '').trim();
+        if (!base) return;
+        if (PORTAL_OPTIONS[k].indexOf(base) &gt;= 0) buckets[k][base]++;
+        else extra.push(base);   /* 보기에 없는 값도 '기타'로 */
+      });
+      if (parsed.note) extra.push(parsed.note);
+
+      if (parsed.hasEtc || extra.length) {
+        buckets[k]['기타']++;
+        extra.forEach(function (t) {
+          if (out.etcText[k].length &lt; 120) {
+            out.etcText[k].push({
+              text: t.substring(0, 300),
+              at: at,
+              dept: dept.substring(0, 30)
+            });
+          }
+        });
+      }
+    });
+
+    PORTAL_TEXT_KEYS.forEach(function (k) {
+      var t = cellText_(row[portalCol_(k)]).trim();
+      if (!t) return;
+      if (out.texts[k].length &lt; 80) {
+        out.texts[k].push({
+          text: t.substring(0, 1200),
+          at: at,
+          dept: dept.substring(0, 30)
+        });
+      }
+    });
+  });
+
+  PORTAL_CHOICE_KEYS.forEach(function (k) {
+    var list = [];
+    PORTAL_OPTIONS[k].forEach(function (opt) {
+      if (buckets[k][opt] &gt; 0) list.push({ label: opt, count: buckets[k][opt] });
+    });
+    if (buckets[k]['기타'] &gt; 0) list.push({ label: '기타', count: buckets[k]['기타'] });
+    out.choice[k] = list;
+  });
+
+  PORTAL_TEXT_KEYS.forEach(function (k) {
+    out.texts[k] = out.texts[k].reverse();  /* 최신 순 */
+  });
+  PORTAL_CHOICE_KEYS.forEach(function (k) {
+    out.etcText[k] = out.etcText[k].reverse();  /* 최신 순 */
+  });
+
+  return out;
+}
+
+/** ?action=portal_csv — 강사용 CSV (20번 성함·닉네임과 응답ID 제외) */
+function buildPortalCsv_() {
+  var sheet = getPortalSheet_();
+  var last = sheet.getLastRow();
+
+  var skip = [portalCol_('q20'), PORTAL_HEADERS.length - 1];  /* 성함, 응답ID */
+  var head = PORTAL_HEADERS.filter(function (_, i) { return skip.indexOf(i) &lt; 0; });
+  var lines = [head.map(csvCell_).join(',')];
+
+  if (last &gt; 1) {
+    var rows = sheet.getRange(2, 1, last - 1, PORTAL_HEADERS.length).getValues();
+    rows.forEach(function (row) {
+      if (!row[0] &amp;&amp; !row[1]) return;
+      var cells = row.filter(function (_, i) { return skip.indexOf(i) &lt; 0; });
+      lines.push(cells.map(function (v) { return csvCell_(cellText_(v)); }).join(','));
+    });
+  }
+
+  return lines.join('\r\n');
+}
+
+function countPortalRows_() {
+  var sheet = getPortalSheet_();
+  var last = sheet.getLastRow();
+  if (last &lt;= 1) return 0;
+  var values = sheet.getRange(2, 1, last - 1, 1).getValues();
+  var n = 0;
+  values.forEach(function (r) { if (String(r[0] || '').trim()) n++; });
+  return n;
+}
+
+function hasPortalId_(sheet, id) {
+  var last = sheet.getLastRow();
+  if (last &lt;= 1) return false;
+  var col = PORTAL_HEADERS.length;
+  var values = sheet.getRange(2, col, last - 1, 1).getValues();
+  for (var i = 0; i &lt; values.length; i++) {
+    if (String(values[i][0]).trim() === id) return true;
+  }
+  return false;
+}
+</code></pre>
+  </section>
+
+  <p class="foot">
+    코드를 직접 확인하려면 위 검은 영역을 스크롤하거나 길게 눌러 선택하면 됩니다.
+    시트: <b>홍성군_업무수요조사_DB</b> · 저장 위치: 1회차 <b>응답_DB</b>, 2회차 <b>공용앱_설계설문</b>(자동 생성)
+  </p>
+</main>
+
+<script>
+(function(){
+  var MAIN_LABEL = "코드 전체 복사하기";
+  var DONE_LABEL = "복사 완료! 이제 Apps Script에 붙여넣으세요";
+  var LINE_COUNT = 701;
+
+  var codeEl   = document.getElementById('code');
+  var mainBtn  = document.getElementById('copyMain');
+  var miniBtn  = document.getElementById('copyMini');
+  var statusEl = document.getElementById('status');
+  var mainLabel = mainBtn.querySelector('.btn-label');
+  var mainMeta  = mainBtn.querySelector('.btn-meta');
+  var resetTimer = null;
+
+  function getCode(){ return codeEl.textContent; }
+
+  function setStatus(msg, kind){
+    statusEl.textContent = msg || '';
+    statusEl.className = 'status' + (kind ? ' ' + kind : '');
+  }
+
+  function flash(msg, kind){
+    setStatus(msg, kind);
+    clearTimeout(flash._t);
+    flash._t = setTimeout(function(){ setStatus(''); }, 8000);
+  }
+
+  function showDone(){
+    mainBtn.classList.add('is-done');
+    mainLabel.textContent = DONE_LABEL;
+    mainMeta.textContent = LINE_COUNT + '줄 전체 복사됨';
+    miniBtn.classList.add('is-done');
+    miniBtn.textContent = '복사 완료';
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(function(){
+      mainBtn.classList.remove('is-done');
+      mainLabel.textContent = MAIN_LABEL;
+      mainMeta.textContent = LINE_COUNT + '줄 전체 · 한 번 누르면 끝';
+      miniBtn.classList.remove('is-done');
+      miniBtn.textContent = '전체 복사';
+    }, 12000);
+  }
+
+  function legacyCopy(text){
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly','');
+    area.style.position = 'fixed';
+    area.style.top = '0';
+    area.style.left = '-9999px';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    var sel = document.getSelection();
+    var saved = sel && sel.rangeCount > 0 ? sel.getRangeAt(0) : null;
+    area.select();
+    area.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(area);
+    if (saved && sel) { sel.removeAllRanges(); sel.addRange(saved); }
+    return ok;
+  }
+
+  function selectCode(){
+    var range = document.createRange();
+    range.selectNodeContents(codeEl);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    codeEl.focus();
+  }
+
+  function copyAll(){
+    var text = getCode();
+    if (!text) { setStatus('코드를 읽지 못했습니다. 페이지를 새로고침해 주세요.', 'warn'); return; }
+
+    function afterFallback(){
+      if (legacyCopy(text)) { showDone(); flash('복사 완료 · ' + LINE_COUNT + '줄 전체가 클립보드에 있습니다.', 'ok'); return; }
+      selectCode();
+      setStatus('자동 복사가 막혔습니다. 검은 영역이 선택되어 있으니 Ctrl+C(휴대폰은 길게 눌러 복사)로 복사해 주세요.', 'warn');
+    }
+
+    if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){
+        showDone();
+        flash('복사 완료 · ' + LINE_COUNT + '줄 전체가 클립보드에 있습니다.', 'ok');
+      }).catch(afterFallback);
+    } else {
+      afterFallback();
+    }
+  }
+
+  mainBtn.addEventListener('click', copyAll);
+  miniBtn.addEventListener('click', copyAll);
+
+  // 붙여넣을 양이 실제로 담겨 있는지 한 번 더 확인 (줄 수 표시)
+  var real = getCode().replace(/\r\n/g, '\n').replace(/\n+$/, '').split('\n').length;
+  if (real !== LINE_COUNT) {
+    mainMeta.textContent = real + '줄 전체 · 한 번 누르면 끝';
+  }
+})();
+</script>
+</body>
+</html>
