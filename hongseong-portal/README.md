@@ -7,7 +7,7 @@
 | 항목 | 값 |
 | --- | --- |
 | 페이지 | <https://ieum-ax-lab.vercel.app/hongseong-portal> |
-| 앱스크립트 웹 앱 | `https://script.google.com/macros/s/AKfycbw45R7PiTt3b9YGLV8WkuviAUCzO8lRGcq2M3agmiW4HMufWUT9IBGgkWTJSTU_l0Zynw/exec` |
+| 앱스크립트 웹 앱 | `https://script.google.com/macros/s/AKfycbwFQbjkHhAePEKqKoza095o6LRN8Dvc4Bxk-qE6Np6u4Ix_LlJo26rk6TIATg5ta3SIIw/exec` |
 | 응답 시트 | `홍성군_업무수요조사_DB` → **`공용앱_설계설문` 탭** (없으면 스크립트가 자동 생성) |
 | QR (수업용) | `documents/hongseong-portal-qr.png` (800×800, 위 페이지로 연결) |
 | 준비 페이지 | <https://ieum-ax-lab.vercel.app/hongseong-portal/copy> — `Code.gs` 전체(701줄) 원클릭 복사 |
