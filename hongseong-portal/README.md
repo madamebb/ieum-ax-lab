@@ -62,3 +62,6 @@
 
 - Apps Script 로직 단위 테스트 43건 통과 — `/workspace/tmp/test-gs.js` (가짜 시트로 저장·집계·CSV·1회차 보존 확인)
 - 페이지 동작 테스트 52건 통과 — `/workspace/tmp/test-page.js` (jsdom: 렌더·선택·payload·탭 전환·구버전 방어·네트워크 실패)
+- 라이브 확인: <https://ieum-ax-lab.vercel.app/hongseong-portal> 데스크톱·모바일(390×844) 렌더, 탭 전환, 콘솔 오류 없음
+- 스크린샷: `documents/screenshots/hongseong-portal/` (01~07)
+  - 04·05번은 **예시 데이터**로 렌더링을 확인한 화면입니다(실제 응답이 아닙니다).
